@@ -1,0 +1,96 @@
+<template>
+  <QuiPage :back="false" background="#F4F8FB">
+    <template #header>
+      <view></view>
+    </template>
+    <QuiImg src="classTop.png" width="750rpx" height="335rpx"></QuiImg>
+
+    <view
+      class="flex justify-between padding bg-white radius relative"
+      style="margin-top: -30rpx"
+    >
+      <view
+        v-for="(item, index) in iconArr"
+        :key="index"
+        class="flex flex-direction align-center"
+      >
+        <QuiImg
+          :src="`${item.img}@2x.png`"
+          width="78rpx"
+          height="74rpx"
+        ></QuiImg>
+        <text>{{ item.label }}</text>
+      </view>
+    </view>
+    <view class="class-wrapper">
+      <view class="class-title"> 会员免费视频课程 </view>
+      <view class="class-list">
+        <classItem
+          v-for="(item, index) in courseList"
+          :key="index"
+          :classInfo="item"
+        />
+      </view>
+    </view>
+  </QuiPage>
+</template>
+
+<script>
+import classItem from "./components/classItem.vue";
+import { courseList } from "./mockData";
+export default {
+  components: {
+    classItem,
+  },
+  data() {
+    return {
+      courseList,
+      iconArr: [
+        {
+          label: "历年真题",
+          img: "class_history",
+          path: "history",
+        },
+        {
+          label: "错题练习",
+          img: "class_wrong",
+          path: "mistake",
+        },
+        {
+          label: "我的收藏",
+          img: "class_favour",
+          path: "collect",
+        },
+        {
+          label: "课程直播",
+          img: "class_live",
+          path: "live",
+        },
+      ],
+    };
+  },
+  methods: {},
+};
+</script>
+
+<style lang="scss" scoped>
+.class-wrapper {
+  padding: 30rpx;
+  background-color: #fff;
+  border-radius: 31rpx;
+  margin-top: 15rpx;
+  font-family: PingFang SC, PingFang SC;
+
+  .class-title {
+    font-weight: 600;
+    font-size: 34rpx;
+    color: #1e3b62;
+    padding-bottom: 15rpx;
+  }
+  .class-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30rpx;
+  }
+}
+</style>

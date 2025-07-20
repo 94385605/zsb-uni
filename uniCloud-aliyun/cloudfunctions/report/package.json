@@ -1,0 +1,7 @@
+{
+  "name": "report",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

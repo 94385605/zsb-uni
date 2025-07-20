@@ -1,0 +1,123 @@
+page {
+    width: 100%;
+    height: 100%;
+    background-color: #f7f7f5;
+}
+
+body {
+    padding: 0 !important;
+}
+
+.loginBtn {
+    width: 660rpx;
+    height: 110rpx;
+    margin: 23rpx auto 0;
+    background: #4B75FF;
+    box-shadow: 0rpx 8rpx 15rpx 0rpx rgba(75, 117, 255, 0.2);
+    border-radius: 23rpx 23rpx 23rpx 23rpx;
+    font-family: PingFang SC, PingFang SC;
+    font-weight: 600;
+    font-size: 34rpx;
+    color: #FFFFFF;
+    line-height: 40rpx;
+    text-align: left;
+    font-style: normal;
+    text-transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loginSmsbtn {
+    height: 48rpx !important;
+}
+
+.loginTitle {
+    font-weight: 400;
+    font-size: 53rpx;
+    color: #343432;
+    text-align: left;
+    padding: 50rpx 40rpx;
+}
+
+.loginTextBlue {
+    color: #3C9CFF !important;
+}
+
+.loginTextBlack {
+    color: #343432 !important;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat !important;
+    background-size: 100% auto !important;
+
+    .header-wrapper {
+        // padding-top: var(--status-bar-height);
+    }
+
+    .content-wrapper {
+        flex: 1;
+        overflow: hidden;
+
+        .scrollView-wrapper {
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+.font-header-title {
+    font-family: AlibabaPuHuiTiB;
+    font-size: 46rpx;
+    font-weight: bold;
+    letter-spacing: 0em;
+}
+
+.zindex-popup {
+    z-index: 10100;
+}
+
+.uni-popup {
+    z-index: 9999999 !important;
+}
+
+.u-tabs__wrapper__nav__item {
+    flex: 1 !important;
+}
+
+.gk-filter-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-row-gap: 24rpx;
+    grid-column-gap: 24rpx;
+
+    .gk-filter-item {
+        padding: 20rpx 30px 20rpx 25rpx;
+        background: #f8f8f8;
+        border-radius: 10rpx;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+
+.quinn-btn-blue {
+    width: 690rpx;
+    height: 88rpx;
+    background: #3f81f1;
+    border-radius: 44rpx;
+    border: 2rpx solid #3f81f1;
+    margin: 20rpx auto 35rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 34rpx;
+    color: #ffffff;
+}

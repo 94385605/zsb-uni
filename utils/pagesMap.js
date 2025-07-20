@@ -1,0 +1,50 @@
+const pagesConfig = [
+  "pages/mine/about",
+  "pages/class/class",
+  "pages/AICommunity/AICommunity",
+  "pages/volunteer/volunteerDetail",
+  "pages/home/home",
+  "pages/history/history",
+  "pages/volunteer/volunteer",
+  "pages/mine/mine",
+  "pages/home/school",
+  "pages/home/proLine",
+  "pages/AICommunity/AiHelper",
+  "pages/home/major",
+  "pages/home/newsDetail",
+  "pages/home/newsCenter",
+  "pages/home/majorSearch",
+  "pages/home/majorSearchList",
+  "pages/home/wordMark",
+  "pages/home/scoreSegment",
+  "pages/home/planDetail",
+  "pages/mine/login",
+  "pages/mine/register",
+  "pages/AICommunity/tasking",
+  "pages/mine/loginCode",
+  "pages/mine/setting",
+  "pages/index/h5",
+  "pages/mine/order",
+  "pages/home/schoolDetail",
+  "pages/home/majorDetail",
+  "pages/mine/resetPassword",
+  "pages/home/schoolRank",
+  "pages/vip/vipPage",
+  "pages/mine/editInfo",
+  "pages/home/editScore",
+  "pages/home/scoreMatch",
+  "pages/home/majorAnalysis",
+  "pages/home/majorCourse",
+  "pages/home/schoolAnalysis",
+  "pages/home/majorSchool",
+  "pages/vip/vip",
+  "pages/volunteer/volunteerForm",
+  "pages/volunteer/volunteerList",
+];
+
+const pagesMap = {};
+pagesConfig.forEach((path) => {
+  pagesMap[path.split("/").pop()] = `/${path}`;
+});
+
+export default pagesMap;
