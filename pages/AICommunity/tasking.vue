@@ -78,8 +78,15 @@ export default {
         homeworkId: this.homeworkId,
         files: this.fileListTask.map((item) => item.url),
       }).then((res) => {
-        uni.toast("提交成功");
-        this.$back();
+        uni.showModal({
+          title: "提交成功",
+          content: "作业已提交，点击确定返回",
+          success: (res) => {
+            if (res.confirm) {
+              this.$back();
+            }
+          },
+        });
       });
     },
     // 删除图片
