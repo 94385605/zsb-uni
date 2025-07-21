@@ -1,37 +1,9 @@
 <script>
 export default {
-  onLaunch: function () {
-    this.getProvince();
-  },
+  onLaunch: function () {},
   onShow: function () {},
   onHide: function () {},
-  methods: {
-    getProvince() {
-      this.$api
-        .provinceList(
-          {},
-          {
-            loading: "",
-          }
-        )
-        .then((res) => {
-          const provinceMap = {};
-          const newGkProvince = [];
-          try {
-            for (var i = 0; i < res.length; i++) {
-              const e = res[i];
-              provinceMap[e.provinceId] = e.provinceName;
-              if (e.isNewGk == 1) newGkProvince.push(e.provinceId);
-            }
-          } catch (e) {
-            //TODO handle the exception
-          }
-          uni.setStorageSync("provinceMap", provinceMap);
-          uni.setStorageSync("newGkProvince", newGkProvince);
-          // console.log(provinceMap, newGkProvince)
-        });
-    },
-  },
+  methods: {},
 };
 </script>
 

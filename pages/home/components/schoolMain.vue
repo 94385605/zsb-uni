@@ -35,7 +35,7 @@
       </view>
     </view>
     <view class="flex-sub overflow-auto flex" style="background-color: #fff">
-      <scroll-view
+      <!-- <scroll-view
         class="h-full relative bg-white"
         scroll-y
         style="width: 172rpx"
@@ -53,7 +53,7 @@
         >
           {{ item.label }}
         </view>
-      </scroll-view>
+      </scroll-view> -->
       <view class="flex-sub overflow-hidden">
         <z-paging
           :fixed="false"
@@ -163,7 +163,7 @@ export default {
   },
   computed: {
     apiList() {
-      return "schoolList";
+      return "/school/schoolList";
     },
   },
   methods: {
@@ -178,7 +178,7 @@ export default {
     },
     formatQuery(pageNumber, pageSize) {
       const { searchValue: name, provinceIndex, provinceAllOpts } = this;
-      const province_id = provinceAllOpts[provinceIndex].value;
+      const province_id = "43" || provinceAllOpts[provinceIndex].value;
       const params = {
         pageNumber,
         pageSize,

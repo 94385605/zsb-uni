@@ -1,7 +1,7 @@
 <template>
   <view class="task-item">
     <QuiImg
-      :src="taskInfo.image"
+      src="https://chuhunet.com/xsb/uploads/4628f7cb-8188-43b3-a83b-d7e303b9cb7d.png"
       width="200rpx"
       height="200rpx"
       mode="aspectFill"
@@ -11,14 +11,14 @@
       <text class="task-title">{{ taskInfo.title }}</text>
       <view class="flex-sub">
         <view class="task-description">
-          <text>{{ taskInfo.description }}</text>
+          <text>{{ taskInfo.desc }}</text>
         </view>
       </view>
       <view class="task-footer">
         <view class="student-count">
           <u-icon color="#92A4BB" name="bookmark"></u-icon>
           <text style="margin-left: 6rpx"
-            >{{ taskInfo.studentCount }}人已学习</text
+            >{{ taskInfo.studentCount || 0 }}人已学习</text
           >
         </view>
         <view class="process-btn" @click="handleProcess">开始处理</view>

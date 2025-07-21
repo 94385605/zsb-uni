@@ -5,8 +5,8 @@ console.log(
 );
 
 const ENV = {
-  dev: GLOBAL_HOST + "/api",
-  prod: GLOBAL_HOST + "/api",
+  dev: GLOBAL_HOST + "/xsb",
+  prod: GLOBAL_HOST + "/xsb",
   h5Dev: GLOBAL_HOST + "/gk-h5-dev",
   h5: GLOBAL_HOST + "/gk-h5",
 };

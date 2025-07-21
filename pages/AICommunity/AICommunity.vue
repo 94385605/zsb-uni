@@ -21,7 +21,7 @@
             height="38rpx"
           ></QuiImg>
         </view>
-        <view class="btn">
+        <view class="btn" @click="handleAskQuestion">
           <text>我要提问</text>
           <QuiImg
             src="arrow_right_circle@2x.png"
@@ -36,7 +36,7 @@
     <view class="bg-white padding radius margin-top">
       <view class="section-title margin-bottom"> 我的必修任务 </view>
       <RequiredTaskItem
-        v-for="(task, index) in requiredTasks"
+        v-for="(task, index) in works"
         :key="index"
         :taskInfo="task"
         @process="handleTaskProcess"
@@ -45,7 +45,7 @@
     <view class="bg-white padding radius margin-top">
       <view class="section-title margin-bottom"> 我的选修任务 </view>
       <RequiredTaskItem
-        v-for="(task, index) in requiredTasks"
+        v-for="(task, index) in unWorks"
         :key="index"
         :taskInfo="task"
         @process="handleTaskProcess"
@@ -72,55 +72,44 @@ export default {
           id: 2,
         },
       ],
-      requiredTasks: [
-        {
-          title: "2025-04-16 冲刺班语文作业",
-          image:
-            "https://fc1tn.baidu.com/it/u=1861166136,3857095671&fm=202&mola=new&crop=v1",
-          tag: "冲刺班",
-          description: "冲刺班语文作业简介",
-          studentCount: 90,
-        },
-        {
-          title: "2025-04-16 冲刺班语文作业",
-          image:
-            "https://fc1tn.baidu.com/it/u=1861166136,3857095671&fm=202&mola=new&crop=v1",
-          tag: "冲刺班",
-          description: "冲刺班语文作业简介",
-          studentCount: 90,
-        },
-        {
-          title: "2025-04-16 冲刺班语文作业",
-          image:
-            "https://fc1tn.baidu.com/it/u=1861166136,3857095671&fm=202&mola=new&crop=v1",
-          tag: "冲刺班",
-          description: "冲刺班语文作业简介",
-          studentCount: 90,
-        },
-        {
-          title: "2025-04-16 冲刺班语文作业",
-          image:
-            "https://fc1tn.baidu.com/it/u=1861166136,3857095671&fm=202&mola=new&crop=v1",
-          tag: "冲刺班",
-          description: "冲刺班语文作业简介",
-          studentCount: 90,
-        },
-      ],
+      works: [],
+      unWorks: [],
     };
   },
+  onLoad() {
+    this.getWordList();
+  },
   methods: {
+    getWordList() {
+      this.$api["homeworkHomeworkList"]({
+        pageSize: 10000,
+      }).then((res) => {
+        const works = [];
+        const unWorks = [];
+        (res?.rows?.length || 0) &&
+          res.rows.forEach((item) => {
+            if (item.reqireStatus === "require") {
+              works.push(item);
+            } else {
+              unWorks.push(item);
+            }
+          });
+        this.works = works;
+        this.unWorks = unWorks;
+      });
+    },
     handleQuestionClick(question) {
-      console.log("点击了问题:", question);
-      // 这里可以添加导航到问题详情页的逻辑
+      this.$navTo("AiHelper", {
+        message: question.title,
+      });
     },
     handleAskQuestion() {
-      console.log("点击了我要提问");
-      // 这里可以添加导航到提问页面的逻辑
+      this.$navTo("AiHelper");
     },
     handleTaskProcess(task) {
-      this.$navTo("tasking");
-      console.log("开始处理任务:", task);
-      // 这里可以添加导航到任务处理页面的逻辑
+      this.$navTo("tasking", {
+        homeworkId: task.homeworkId,
+      });
     },
   },
 };

@@ -46,8 +46,8 @@ export default {
       userInfo: {
         isVip: false,
       },
-      province: "北京",
-      provinceId: "11",
+      province: "湖南",
+      provinceId: "43",
       provinceShow: false,
       courseFilterOpts: [],
       utilTypes: [],
@@ -139,23 +139,7 @@ export default {
       });
       return arr.join("；");
     },
-    async getXkInfo(refresh = true) {
-      try {
-        if (!refresh && this.xkInfo?.scoreInfo) return;
-        if (this.isLogin) {
-          const res = await this.$api.xkXkInfo(
-            {},
-            {
-              loading: "",
-            }
-          );
-          this.xkInfo = res;
-          uni.setStorageSync("scoreInfo", res?.scoreInfo || {});
-        }
-      } catch (e) {
-        console.log(e);
-      }
-    },
+    async getXkInfo(refresh = true) {},
     initSubject() {
       this.$api.configSpSku().then((res) => {
         this.subjectList = res || [];
@@ -201,7 +185,7 @@ export default {
     async getUserInfo() {
       try {
         if (this.isLogin) {
-          const res = await this.$api.userInfo(
+          const res = await this.$api.userUserInfo(
             {},
             {
               loading: "",
@@ -275,7 +259,7 @@ export default {
             default:
               break;
           }
-        }
+        } else uni.toast("敬请期待");
       } catch (e) {
         console.log(e);
       }
@@ -288,8 +272,8 @@ export default {
     },
     async getBatch() {
       try {
-        const res = await this.$api.batchinfo();
-        this.batchMap = Object.freeze(res);
+        // const res = await this.$api.batchinfo();
+        // this.batchMap = Object.freeze(res);
       } catch (e) {
         //TODO handle the exception
       }

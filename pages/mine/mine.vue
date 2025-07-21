@@ -24,6 +24,7 @@
       >
       </QuiImg>
       <QuiImg
+        class="round"
         src="ui-avatar.png"
         width="140rpx"
         height="140rpx"
@@ -119,8 +120,8 @@ export default {
       volunteerList: [],
       employeeList: [
         {
-          label: "查院校",
-          desc: "创建一个基础报名表的链接",
+          label: "获取报名链接",
+          desc: "获取一个专属报名表的链接",
           img: "mine_function_bgpic1@2x.png",
           path: "employee",
         },
@@ -195,7 +196,7 @@ export default {
         {
           label: "我的收据",
           img: "mine_receipt@2x.png",
-          event: "service",
+          path: "",
         },
         {
           label: "用户协议",
@@ -228,17 +229,17 @@ export default {
         {
           label: "账号注销",
           img: "mine_logout@2x.png",
-          event: "service",
+          path: "setting",
         },
         {
           label: "学习记录",
           img: "home_record@2x.png",
-          event: "service",
+          path: "",
         },
         {
           label: "我的错题",
           img: "mine_wrong@2x.png",
-          event: "service",
+          path: "",
         },
       ],
     };
@@ -295,7 +296,7 @@ export default {
         });
       } else if (item.path) {
         this.$navTo(item.path, item.params);
-      }
+      } else uni.toast("敬请期待");
     },
   },
 };

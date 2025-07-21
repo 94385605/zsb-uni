@@ -17,8 +17,8 @@
         <view
           class="padding-lr margin-top-xl padding-top-xl padding-bottom-xl text-school"
         >
-          <text class="text-orange">50</text>
-          <text>所本科学校适合你</text>
+          <!-- <text class="text-orange">50</text> -->
+          <text>查看适合你的本科学校</text>
         </view>
         <!-- 分数匹配 -->
         <view
@@ -141,6 +141,7 @@ export default {
     return {
       timer: null,
       hots: [],
+      userScore: {},
       newsList: [],
       pageSize: 10,
       newsCount: 0,
@@ -160,7 +161,7 @@ export default {
         {
           label: "对照表",
           img: "home_table",
-          path: "majorSearch",
+          path: "ComparisonMajor",
         },
         {
           label: "单词打卡",
@@ -170,17 +171,17 @@ export default {
         {
           label: "试卷下载",
           img: "mine_paper",
-          path: "schoolRank",
+          path: "",
         },
         {
           label: "我的课程",
           img: "home_class",
-          path: "scoreSegment",
+          path: "myClass",
         },
         {
           label: "学习记录",
           img: "home_record",
-          path: "proLine",
+          path: "",
         },
         {
           label: "在线客服",
@@ -191,10 +192,6 @@ export default {
     };
   },
   computed: {
-    myProvinceId() {
-      const { provinceId } = this?.xkInfo?.scoreInfo || {};
-      return provinceId || this.provinceId;
-    },
     isScore() {
       const { scoreArr } = this;
       return scoreArr.every((item) => item.value !== "--");
@@ -203,14 +200,13 @@ export default {
       let candidateTypeLabel = "--";
       let scoreLabel = "--";
       let provinceLabel = "--";
-      const { isLogin, xkInfo, provinceMap } = this;
-      const { provinceId, rank, batch, totalScore, candidateType } =
-        xkInfo?.scoreInfo || {};
+      const { isLogin, userScore, provinceMap } = this;
+      const { score, belongZkClass, provinceId = "43" } = userScore || {};
 
-      if (isLogin) {
-        if (candidateType) candidateTypeLabel = candidateType;
-        if (totalScore) scoreLabel = totalScore;
-        if (provinceId) provinceLabel = provinceMap[provinceId];
+      if (isLogin && score && belongZkClass) {
+        provinceLabel = "湖南" || provinceMap[provinceId];
+        scoreLabel = score;
+        candidateTypeLabel = belongZkClass;
       }
       return [
         {
@@ -229,19 +225,13 @@ export default {
     },
   },
   watch: {
-    myProvinceId: {
-      immediate: true,
-      handler(v) {
-        this.getNewsFn();
-      },
-    },
     isLogin(v) {
       v && this.getNewsFn();
     },
   },
   onShow() {
     this.getUserInfo();
-    this.getXkInfo();
+    this.getUserScore();
   },
   mounted() {
     let v = "1.0.0";
@@ -251,20 +241,14 @@ export default {
     channel = plus.runtime.channel || "h5";
     // #endif
     console.log("version", v);
-    this.$api
-      .configVersion({
-        channel,
-        v,
-      })
-      .then((res) => {
-        if (res?.imageVersion)
-          uni.setStorageSync("imageVersion", res?.imageVersion || "1");
-        if (res.force) this.handleVersion(res.msg || "发现新版本啦");
-      });
-    this.getProvince();
   },
   methods: {
-    getNewsFn(provinceId = this.myProvinceId) {
+    getUserScore() {
+      this.$api["/userScore/userScoreDetail"]().then((res) => {
+        this.userScore = res;
+      });
+    },
+    getNewsFn(provinceId = this.provinceId) {
       const {
         fetching = false,
         pageSize = 10,
@@ -289,31 +273,6 @@ export default {
         })
         .catch(() => {
           this.fetching = false;
-        });
-    },
-    getProvince() {
-      this.$api
-        .provinceList(
-          {},
-          {
-            loading: "",
-          }
-        )
-        .then((res) => {
-          const provinceMap = {};
-          const newGkProvince = [];
-          try {
-            for (var i = 0; i < res.length; i++) {
-              const e = res[i];
-              provinceMap[e.provinceId] = e.provinceName;
-              if (e.isNewGk == 1) newGkProvince.push(e.provinceId);
-            }
-          } catch (e) {
-            //TODO handle the exception
-          }
-          uni.setStorageSync("provinceMap", provinceMap);
-          uni.setStorageSync("newGkProvince", newGkProvince);
-          // console.log(provinceMap, newGkProvince)
         });
     },
     handleVersion(content = "发现新版本啦") {

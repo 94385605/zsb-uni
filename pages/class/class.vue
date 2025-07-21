@@ -5,7 +5,7 @@
     </template>
     <QuiImg src="classTop.png" width="750rpx" height="335rpx"></QuiImg>
 
-    <view
+    <!-- <view
       class="flex justify-between padding bg-white radius relative"
       style="margin-top: -30rpx"
     >
@@ -21,30 +21,42 @@
         ></QuiImg>
         <text>{{ item.label }}</text>
       </view>
-    </view>
-    <view class="class-wrapper">
-      <view class="class-title"> 会员免费视频课程 </view>
-      <view class="class-list">
-        <classItem
-          v-for="(item, index) in courseList"
-          :key="index"
-          :classInfo="item"
-        />
+    </view> -->
+
+    <z-paging
+      class="zpagingWrap"
+      :fixed="false"
+      ref="pagingRef"
+      auto-show-back-to-top
+      back-to-top-bottom="50rpx"
+      v-model="pagingSource"
+      @query="queryList"
+    >
+      <view class="class-wrapper">
+        <view class="class-title"> 会员免费视频课程 </view>
+        <view class="class-list">
+          <classItem
+            v-for="(item, index) in pagingSource"
+            :key="index"
+            :classInfo="item"
+          />
+        </view>
       </view>
-    </view>
+    </z-paging>
   </QuiPage>
 </template>
 
 <script>
 import classItem from "./components/classItem.vue";
-import { courseList } from "./mockData";
+import commonMixin from "@/mixins/commonMixin.vue";
+import zPagingMixin from "@/mixins/zPagingMixin.vue";
 export default {
+  mixins: [commonMixin, zPagingMixin],
   components: {
     classItem,
   },
   data() {
     return {
-      courseList,
       iconArr: [
         {
           label: "历年真题",
@@ -69,7 +81,21 @@ export default {
       ],
     };
   },
-  methods: {},
+  computed: {
+    apiList() {
+      return "/video/videoList";
+    },
+  },
+  methods: {
+    formatQuery(pageNumber, pageSize) {
+      const params = {
+        pageNumber,
+        pageSize,
+        status: "normal",
+      };
+      return params;
+    },
+  },
 };
 </script>
 

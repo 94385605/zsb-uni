@@ -9,7 +9,7 @@
     <!-- 聊天内容区域 -->
     <view class="chat-list">
       <!-- AI欢迎信息 -->
-      <view class="chat-item ai" v-if="messages.length > 0">
+      <view class="chat-item ai">
         <view class="message">
           <view class="content">
             欢迎！无论你有什么问题或者需要帮助的地方，随时告诉我，我会尽力为你提供支持。如果你有任何疑问，比如如何操作、如何提问、或者需要我帮你查找信息、阅读文件等，都可以问我。我们开始吧！
@@ -22,14 +22,14 @@
         <!-- 用户消息 -->
         <view class="chat-item user" v-if="item.type === 'user'">
           <view class="message">
-            <view class="content">{{ item.content }}</view>
+            <view class="content" v-html="renderMarkdown(item.content)"></view>
           </view>
         </view>
 
         <!-- AI消息 -->
         <view class="chat-item ai" v-else>
           <view class="message">
-            <view class="content">{{ item.content }}</view>
+            <view class="content" v-html="renderMarkdown(item.content)"></view>
             <view class="actions">
               <view class="action-item">
                 <QuiImg
@@ -94,46 +94,73 @@
 </template>
 
 <script>
+import { marked } from "marked";
+
+// 配置marked选项，增强安全性
+marked.setOptions({
+  sanitize: true, // 清理HTML标签，防止XSS攻击
+});
+
 export default {
   components: {},
   data() {
     return {
       scrollInto: "",
       messageInput: "",
-      messages: [
-        {
-          type: "user",
-          content: "我是第一次用",
-        },
-        {
-          type: "ai",
-          content:
-            "欢迎！无论你有什么问题或者需要帮助的地方，随时告诉我，我会尽力为你提供支持。如果你有任何疑问，比如如何操作、如何提问、或者需要我帮你查找信息、阅读文件等，都可以问我。我们开始吧！",
-        },
-        {
-          type: "user",
-          content: "我是第一次用",
-        },
-        {
-          type: "ai",
-          content:
-            "欢迎！无论你有什么问题或者需要帮助的地方，随时告诉我，我会尽力为你提供支持。如果你有任何疑问，比如如何操作、如何提问、或者需要我帮你查找信息、阅读文件等，都可以问我。我们开始吧！",
-        },
-        {
-          type: "user",
-          content: "我是第一次用我是第一次用我是第一次用我是第一次用",
-        },
-        {
-          type: "user",
-          content: "我是第一次用",
-        },
-      ],
+      messages: [],
+      aiIng: false,
     };
+  },
+  onLoad(e) {
+    const { message } = e;
+    if (message) {
+      this.messages.unshift({
+        type: "user",
+        content: message,
+      });
+
+      // 添加一个空的AI消息用于流式填充
+      const aiMessageIndex = this.messages.length;
+      this.messages.push({
+        type: "ai",
+        content: "（AI正在思考...）",
+        loading: true,
+      });
+
+      // 调用流式API
+      this.fetchStreamResponse(aiMessageIndex);
+    }
   },
   mounted() {
     this.scrollToBottom();
   },
   methods: {
+    // Markdown渲染
+    renderMarkdown(content) {
+      if (!content) return "";
+      try {
+        // 解析Markdown文本为HTML
+        const html = marked(content);
+        // 添加CSS样式到生成的HTML，使得其在uni-app中正常显示
+        return html
+          .replace(
+            /<pre>/g,
+            '<pre style="background-color: #f6f8fa; padding: 10px; border-radius: 5px; overflow-x: auto;">'
+          )
+          .replace(
+            /<code>/g,
+            '<code style="font-family: Consolas, Monaco, monospace; font-size: 14px;">'
+          )
+          .replace(
+            /<a /g,
+            '<a style="color: #0366d6; text-decoration: none;" '
+          );
+      } catch (error) {
+        console.error("解析Markdown错误:", error);
+        return content; // 出错时返回原始文本
+      }
+    },
+
     // 发送消息
     sendMessage() {
       if (!this.messageInput.trim()) return;
@@ -152,18 +179,111 @@ export default {
         this.scrollToBottom();
       });
 
-      // 模拟AI回复
-      setTimeout(() => {
-        this.messages.push({
-          type: "ai",
-          content: `您问的是："${userQuestion}"。我是AI助手，可以回答您的问题。`,
-        });
+      // 添加一个空的AI消息用于流式填充
+      const aiMessageIndex = this.messages.length;
+      this.messages.push({
+        type: "ai",
+        content: "（AI正在思考...）",
+        loading: true,
+      });
 
-        // 滚动到底部
-        this.$nextTick(() => {
-          this.scrollToBottom();
+      // 调用流式API
+      this.fetchStreamResponse(aiMessageIndex);
+    },
+
+    // 处理流式响应
+    fetchStreamResponse(messageIndex) {
+      this.aiIng = true;
+      // 创建URL对象
+      const apiUrl = `${this.$baseUrl}/aiAssistant/ask`;
+
+      let questions = [];
+      const { messages } = this;
+      for (let index = messages.length - 1; index >= 0; index--) {
+        if (messages[index].type === "user" && questions.length < 5) {
+          questions.unshift(messages[index].content);
+        }
+      }
+
+      // 发起fetch请求
+      fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: uni.getStorageSync("token") || "",
+        },
+        body: JSON.stringify({
+          messages: questions,
+        }),
+      })
+        .then(async (response) => {
+          if (!response.body) {
+            if (this.messages[messageIndex]) {
+              this.messages[messageIndex].content = "AI：接口无响应";
+            }
+            this.aiIng = false;
+            return;
+          }
+
+          // 处理流式输出
+          const reader = response.body.getReader();
+          let aiText = "";
+          let buffer = "";
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) {
+              this.aiIng = false;
+              break;
+            }
+
+            // 解码二进制数据
+            const chunk = new TextDecoder().decode(value);
+            buffer += chunk;
+
+            // 按行分割，处理SSE格式
+            const lines = buffer.split("\n");
+            buffer = lines.pop() || ""; // 保留不完整的行
+
+            for (const line of lines) {
+              if (line.startsWith("data: ")) {
+                const data = line.slice(6); // 移除 'data: ' 前缀
+                if (data === "[DONE]") continue;
+
+                try {
+                  const json = JSON.parse(data);
+                  if (
+                    json.choices &&
+                    json.choices[0] &&
+                    json.choices[0].delta &&
+                    json.choices[0].delta.content
+                  ) {
+                    aiText += json.choices[0].delta.content;
+                    this.messages[messageIndex].content = aiText;
+                    this.aiIng = false;
+                  }
+                } catch (e) {
+                  this.aiIng = false;
+                  console.log("解析JSON失败:", data);
+                }
+              }
+            }
+          }
+        })
+        .catch((error) => {
+          console.error("请求错误:", error);
+          if (this.messages[messageIndex]) {
+            this.messages[messageIndex].loading = false;
+            this.messages[messageIndex].content =
+              "抱歉，请求出现错误，请稍后再试。";
+          }
+
+          // 滚动到底部
+          this.$nextTick(() => {
+            this.scrollToBottom();
+          });
+          this.aiIng = false;
         });
-      }, 1000);
     },
 
     // 滚动到底部
@@ -187,6 +307,114 @@ export default {
 <style lang="scss" scoped>
 .chat-list {
   padding-bottom: 140rpx;
+}
+
+/* Markdown内容样式 */
+::v-deep .content {
+  /* 段落 */
+  p {
+    margin: 8rpx 0;
+  }
+
+  /* 标题 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 20rpx;
+    margin-bottom: 15rpx;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  h1 {
+    font-size: 36rpx;
+  }
+  h2 {
+    font-size: 34rpx;
+  }
+  h3 {
+    font-size: 32rpx;
+  }
+  h4 {
+    font-size: 30rpx;
+  }
+
+  /* 列表 */
+  ul,
+  ol {
+    padding-left: 30rpx;
+    margin: 10rpx 0;
+  }
+
+  /* 引用块 */
+  blockquote {
+    margin: 15rpx 0;
+    padding: 10rpx 20rpx;
+    color: #555;
+    border-left: 4rpx solid #3f81f1;
+    background: rgba(63, 129, 241, 0.05);
+  }
+
+  /* 代码块 */
+  pre {
+    margin: 15rpx 0;
+    padding: 15rpx;
+    background-color: #f6f8fa;
+    border-radius: 8rpx;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  code {
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    background-color: #f6f8fa;
+    padding: 4rpx 8rpx;
+    border-radius: 4rpx;
+    font-size: 28rpx;
+  }
+
+  /* 表格 */
+  table {
+    border-collapse: collapse;
+    margin: 15rpx 0;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border: 1rpx solid #dfe2e5;
+    padding: 10rpx 15rpx;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+  }
+
+  /* 链接 */
+  a {
+    color: #3f81f1;
+    text-decoration: none;
+  }
+
+  /* 分割线 */
+  hr {
+    margin: 20rpx 0;
+    border: 0;
+    border-top: 1rpx solid #eaecef;
+  }
+
+  /* 图片 */
+  img {
+    max-width: 100%;
+    height: auto;
+    margin: 10rpx 0;
+    border-radius: 8rpx;
+  }
 }
 
 .chat-item {

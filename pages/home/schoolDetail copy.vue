@@ -148,7 +148,7 @@ export default {
   async onLoad(options) {
     const { schoolId = "" } = options;
     this.schoolId = schoolId || "";
-    await this.getBatch();
+    // await this.getBatch();
     this.getDetail();
     this.getImgList();
   },

@@ -180,6 +180,9 @@ export default {
           this.zLoading = false;
         });
     },
+    search() {
+      this.reload();
+    },
     reload() {
       if (this.$refs.pagingRef) this.$refs.pagingRef.reload();
     },

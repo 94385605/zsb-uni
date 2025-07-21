@@ -1,22 +1,29 @@
 <template>
-  <view class="class-item">
+  <view class="class-item bg-white padding-sm radius" @click="onItem">
     <view class="class-image">
-      <QuiImg :src="classInfo.image" width="328rpx" height="245rpx"></QuiImg>
-      <text class="student-count">{{ classInfo.studentCount }}人学过</text>
+      <QuiImg
+        :src="$uploadUrl + classInfo.coverImg"
+        width="100%"
+        height="245rpx"
+        mode="aspectFill"
+      ></QuiImg>
+      <text class="student-count">{{ classInfo.views }}人学过</text>
     </view>
     <view class="class-title flex-sub">{{ classInfo.title }}</view>
     <view class="class-rating">
       <view class="stars">
         <view v-for="n in 5" :key="n" class="star-container">
           <!-- 整星 -->
-          <text v-if="n <= Math.floor(classInfo.rating)" class="star active"
+          <text
+            v-if="n <= Math.floor(classInfo.rating || 4)"
+            class="star active"
             >★</text
           >
           <!-- 半星 -->
           <text
             v-else-if="
-              n <= Math.floor(classInfo.rating) + 0.5 &&
-              classInfo.rating % 1 >= 0.5
+              n <= Math.floor(classInfo.rating || 4) + 0.5 &&
+              (classInfo.rating || 4) % 1 >= 0.5
             "
             class="star half-active"
           >
@@ -26,7 +33,7 @@
           <text v-else class="star">★</text>
         </view>
       </view>
-      <text class="rating-score">{{ classInfo.rating.toFixed(1) }}</text>
+      <text class="rating-score">{{ (classInfo.rating || 4).toFixed(1) }}</text>
     </view>
   </view>
 </template>
@@ -43,6 +50,13 @@ export default {
         rating: 0,
         studentCount: 0,
       }),
+    },
+  },
+  methods: {
+    onItem() {
+      this.$navTo("classDetail", {
+        videoId: this.classInfo.videoId,
+      });
     },
   },
 };

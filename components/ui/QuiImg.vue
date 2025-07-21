@@ -71,7 +71,7 @@ export default {
   },
   computed: {
     imgSrc() {
-      if (this.src.startsWith("http")) return this.src;
+      if (this.src.includes("//")) return this.src;
       let res = this.HOST + this.src;
       const imageVersion = uni.getStorageSync("imageVersion") || "3";
       if (!res.includes("?")) res += "?";

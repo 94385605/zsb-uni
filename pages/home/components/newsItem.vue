@@ -18,7 +18,7 @@
           height="30rpx"
         >
         </QuiImg>
-        <text style="width: 130rpx">{{ item.views }}</text>
+        <text style="width: 130rpx">{{ item.views || 0 }}</text>
         <QuiImg
           class="margin-right-xs"
           src="time@2x.png"
@@ -54,9 +54,9 @@ export default {
     },
   },
   methods: {
-    onNewsDetail({ newId }) {
-      this.$api["newsNewDetail"]({
-        newId,
+    onNewsDetail({ newsId }) {
+      this.$api["newsNewsDetail"]({
+        newsId,
       }).then(({ content }) => {
         this.$navTo("h5", {
           src: this.$baseUrl + content,

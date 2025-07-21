@@ -291,6 +291,38 @@
 				"navigationStyle": "custom",
 				"disableScroll": true
 			}
+		},
+		{
+			"path" : "pages/ComparisonMajor/ComparisonMajor",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/ComparisonMajor/ComparisonDetail",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/class/classDetail",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/class/myClass",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
 		}
 	],
 	"globalStyle": {
