@@ -28,30 +28,30 @@ class WordMemoryController {
    * 清除本地缓存
    */
   clearLocalStorage() {
-    localStorage.removeItem("wordList");
-    localStorage.removeItem("memorizedWordIds");
-    localStorage.removeItem("writtenWordIds");
+    uni.removeStorageSync("wordList");
+    uni.removeStorageSync("memorizedWordIds");
+    uni.removeStorageSync("writtenWordIds");
   }
 
   /**
    * 保存当前状态到本地存储
    */
   saveToLocalStorage() {
-    localStorage.setItem("wordList", JSON.stringify(this.wordList));
-    localStorage.setItem(
+    uni.setStorageSync("wordList", JSON.stringify(this.wordList));
+    uni.setStorageSync(
       "memorizedWordIds",
       JSON.stringify(this.memorizedWordIds)
     );
-    localStorage.setItem("writtenWordIds", JSON.stringify(this.writtenWordIds));
+    uni.setStorageSync("writtenWordIds", JSON.stringify(this.writtenWordIds));
   }
 
   /**
    * 从本地存储加载状态
    */
   loadFromLocalStorage() {
-    const wordList = localStorage.getItem("wordList");
-    const memorizedWordIds = localStorage.getItem("memorizedWordIds");
-    const writtenWordIds = localStorage.getItem("writtenWordIds");
+    const wordList = uni.getStorageSync("wordList");
+    const memorizedWordIds = uni.getStorageSync("memorizedWordIds");
+    const writtenWordIds = uni.getStorageSync("writtenWordIds");
 
     if (wordList) {
       this.wordList = JSON.parse(wordList);
@@ -117,7 +117,8 @@ class WordMemoryController {
     const chars = word.split("");
 
     // 确定要挖空的字符数量，至少1个，最多为单词长度的一半
-    const blankCount = Math.max(1, Math.floor(word.length / 3));
+    let blankCount = Math.max(1, Math.floor(word.length / 3));
+    blankCount = blankCount > 6 ? 6 : blankCount;
 
     // 已选择的位置
     const selectedPositions = new Set();
@@ -183,7 +184,6 @@ class WordMemoryController {
         type: "completed", // 完成所有单词
       };
     }
-
     // 可以进行记忆的条件：还有未记忆的单词
     const canMemorize = this.memorizedWordIds.length < this.wordList.length;
 
@@ -194,12 +194,10 @@ class WordMemoryController {
           this.memorizedWordIds.includes(word.wordId) &&
           !this.writtenWordIds.includes(word.wordId)
       ).length > 0;
-
     // 确定下一步操作：记忆或默写
     if (canMemorize && availableForWriting) {
       // 随机决定是记忆还是默写
       const shouldMemorize = Math.random() > 0.5;
-
       if (shouldMemorize) {
         const word = this.getNextMemoryWord();
         return {
@@ -228,7 +226,6 @@ class WordMemoryController {
         type: "writing", // 默写模式
       };
     }
-
     // 如果执行到这里，说明逻辑有问题，返回完成状态
     return {
       type: "completed", // 完成所有单词

@@ -171,7 +171,7 @@ export default {
         {
           label: "试卷下载",
           img: "mine_paper",
-          path: "",
+          path: "paper",
         },
         {
           label: "我的课程",

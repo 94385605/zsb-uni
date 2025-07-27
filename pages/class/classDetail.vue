@@ -53,8 +53,8 @@ export default {
     };
   },
   computed: {},
-  onLoad() {
-    this.videoId = this.$route.query.videoId;
+  onLoad(options) {
+    this.videoId = options.videoId;
     this.getDetail();
   },
   methods: {

@@ -1,14 +1,14 @@
-export const GLOBAL_HOST = "//chuhunet.com";
+export const GLOBAL_HOST = "https://chuhunet.com";
 
 console.log(
-  `//chuhunet.com/gk-static/apk/${"__UNI__EEB8C52__20250405131817.apk"}`
+  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250725091745.apk"}`
 );
 
 const ENV = {
   dev: GLOBAL_HOST + "/xsb",
   prod: GLOBAL_HOST + "/xsb",
-  h5Dev: GLOBAL_HOST + "/gk-h5-dev",
-  h5: GLOBAL_HOST + "/gk-h5",
+  h5Dev: GLOBAL_HOST + "/xsb",
+  h5: GLOBAL_HOST + "/xsb",
 };
 
 export const BASE_URL =

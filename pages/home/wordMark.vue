@@ -39,7 +39,7 @@
 
 <script>
 import commonMixin from "@/mixins/commonMixin";
-import WordMemoryController from "./components/WordMemoryController";
+import WordMemoryController from "./components/WordMemoryController.js";
 export default {
   mixins: [commonMixin],
   data() {
@@ -73,6 +73,7 @@ export default {
           this.$back();
         }, 1000);
       }
+	  console.log(wordInfo)
       this.wordInfo = wordInfo;
     },
   },

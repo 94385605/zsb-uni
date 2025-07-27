@@ -31,35 +31,19 @@
         </view>
       </view>
     </view>
-
-    <!-- 必修任务区域 -->
-    <view class="bg-white padding radius margin-top">
-      <view class="section-title margin-bottom"> 我的必修任务 </view>
-      <RequiredTaskItem
-        v-for="(task, index) in works"
-        :key="index"
-        :taskInfo="task"
-        @process="handleTaskProcess"
-      />
-    </view>
-    <view class="bg-white padding radius margin-top">
-      <view class="section-title margin-bottom"> 我的选修任务 </view>
-      <RequiredTaskItem
-        v-for="(task, index) in unWorks"
-        :key="index"
-        :taskInfo="task"
-        @process="handleTaskProcess"
-      />
-    </view>
+    <TaskItems />
+    <TaskItems workType="optionalWorks" />
   </QuiPage>
 </template>
 
 <script>
-import RequiredTaskItem from "./components/RequiredTaskItem.vue";
+import commonMixin from "@/mixins/commonMixin.vue";
+import TaskItems from "../components/TaskItems.vue";
 export default {
   components: {
-    RequiredTaskItem,
+    TaskItems,
   },
+  mixins: [commonMixin],
   data() {
     return {
       hotQuestions: [
@@ -72,32 +56,12 @@ export default {
           id: 2,
         },
       ],
-      works: [],
-      unWorks: [],
     };
   },
-  onLoad() {
-    this.getWordList();
+  onShow() {
+    this.getHomeWorkList();
   },
   methods: {
-    getWordList() {
-      this.$api["homeworkHomeworkList"]({
-        pageSize: 10000,
-      }).then((res) => {
-        const works = [];
-        const unWorks = [];
-        (res?.rows?.length || 0) &&
-          res.rows.forEach((item) => {
-            if (item.reqireStatus === "require") {
-              works.push(item);
-            } else {
-              unWorks.push(item);
-            }
-          });
-        this.works = works;
-        this.unWorks = unWorks;
-      });
-    },
     handleQuestionClick(question) {
       this.$navTo("AiHelper", {
         message: question.title,
@@ -181,14 +145,5 @@ export default {
       }
     }
   }
-}
-.section-title {
-  font-family: PingFang SC, PingFang SC;
-  font-weight: 600;
-  font-size: 34rpx;
-  color: #1e3b62;
-  text-align: left;
-  font-style: normal;
-  text-transform: none;
 }
 </style>

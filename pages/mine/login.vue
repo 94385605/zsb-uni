@@ -93,7 +93,7 @@ export default {
   methods: {
     debuglogin() {
       // #ifdef H5
-      this.phoneNum = "admin";
+      this.phoneNum = "18674385426";
       this.password = "123456";
       this.agreeBox = [""];
       setTimeout(() => {

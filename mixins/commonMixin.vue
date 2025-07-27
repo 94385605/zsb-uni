@@ -105,6 +105,27 @@ export default {
     this.newGkProvince = uni.getStorageSync("newGkProvince");
   },
   methods: {
+    getHomeWorkList() {
+      this.$api["homeworkHomeworkList"](
+        {
+          pageSize: 10000,
+        },
+        { loading: "" }
+      ).then((res) => {
+        const compulsoryWorks = [];
+        const optionalWorks = [];
+        (res?.rows?.length || 0) &&
+          res.rows.forEach((item) => {
+            if (item.reqireStatus === "require") {
+              compulsoryWorks.push(item);
+            } else {
+              optionalWorks.push(item);
+            }
+          });
+        uni.setStorageSync("compulsoryWorks", compulsoryWorks);
+        uni.setStorageSync("optionalWorks", optionalWorks);
+      });
+    },
     handleVip() {
       if (!this.isLogin) return this.$navTo("login");
       this.$tab("vipPage");
@@ -249,9 +270,10 @@ export default {
       }
       try {
         const { path = "", method = "", event = "", params = {} } = e || {};
-        path && this.$navTo(path, params);
-        method && this[method](params);
-        if (event) {
+        console.log(path, method, event, params);
+        if (path) this.$navTo(path, params);
+        else if (method) this[method](params);
+        else if (event) {
           switch (event) {
             case "service":
               this.handleService();

@@ -323,6 +323,30 @@
 				"navigationStyle": "custom",
 				"disableScroll": true
 			}
+		},
+		{
+			"path" : "pages/mine/receiptList",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/mine/myTaskWorks",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/home/paper",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
 		}
 	],
 	"globalStyle": {

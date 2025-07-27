@@ -485,7 +485,7 @@ export default {
   }
 
   .message {
-    max-width: 70%;
+    max-width: 90%;
 
     .content {
       padding: 20rpx 24rpx;

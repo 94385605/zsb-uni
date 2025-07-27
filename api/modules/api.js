@@ -51,6 +51,11 @@ const getList = [
   "/collect/collectDetail", // 收藏详情
   "/homework/homeworkList", //
   "/homework/homeworkDetail", // 作业详情
+  "/receipt/receiptList",
+  "/paper/paperList",
+  "/paper/paperDetail",
+  "/dict/dictList",
+  "/userRecord/userRecordDetail",
 ];
 const postList = [
   "/aiAssistant/ask",
