@@ -39,6 +39,7 @@ export default {
       newGkProvince: [11, 12, 13, 21, 31, 32, 33, 35, 37, 42, 43, 44, 46, 50],
       newMap: NEW_MAP,
       product: {},
+      compulsoryWorksCount: 0,
       fileList: [],
       tabCurrent: 0,
       tabList: [],
@@ -124,7 +125,15 @@ export default {
           });
         uni.setStorageSync("compulsoryWorks", compulsoryWorks);
         uni.setStorageSync("optionalWorks", optionalWorks);
+        this.compulsoryWorksCount = compulsoryWorks.length || 0;
+        this.getHomwWorkDone();
       });
+    },
+    getHomwWorkDone() {
+      const compulsoryWorks = this.$refs.compulsoryWorks;
+      compulsoryWorks && compulsoryWorks.setWorks();
+      const optionalWorks = this.$refs.optionalWorks;
+      optionalWorks && optionalWorks.setWorks();
     },
     handleVip() {
       if (!this.isLogin) return this.$navTo("login");

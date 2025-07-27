@@ -1,5 +1,5 @@
 <template>
-  <view class="bg-white padding radius margin-bottom" v-if="works.length">
+  <view class="bg-white padding radius margin-bottom">
     <view class="section-title padding-bottom-sm">
       {{ `我的${workType === "compulsoryWorks" ? "必修" : "选修"}任务` }}
     </view>
@@ -40,24 +40,20 @@ export default {
       type: String,
       default: "compulsoryWorks", // compulsoryWorks, optionalWorks
     },
-    taskInfo: {
-      type: Object,
-      default: () => ({
-        image: "",
-        date: "",
-        tag: "",
-        title: "",
-        description: "",
-        studentCount: 0,
-      }),
-    },
   },
-  computed: {
-    works() {
-      return uni.getStorageSync(this.workType) || [];
-    },
+  data() {
+    return {
+      works: [],
+    };
+  },
+  computed: {},
+  mounted() {
+    this.setWorks();
   },
   methods: {
+    setWorks() {
+      this.works = uni.getStorageSync(this.workType) || [];
+    },
     handleProcess(item) {
       this.$emit("process", item);
     },

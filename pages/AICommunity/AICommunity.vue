@@ -31,8 +31,8 @@
         </view>
       </view>
     </view>
-    <TaskItems />
-    <TaskItems workType="optionalWorks" />
+    <TaskItems ref="compulsoryWorks" />
+    <TaskItems ref="optionalWorks" workType="optionalWorks" />
   </QuiPage>
 </template>
 

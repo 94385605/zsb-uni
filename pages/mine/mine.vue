@@ -204,11 +204,10 @@ export default {
       return `ID：${this.userInfo?.userId || "--"}`;
     },
     classList() {
-      let workCount = uni.getStorageSync("compulsoryWorks") || [];
       return [
         {
           label: "我的必修",
-          value: workCount.length,
+          value: this.compulsoryWorksCount || 0,
           path: "myTaskWorks",
         },
         {
