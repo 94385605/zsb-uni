@@ -127,24 +127,36 @@ export default {
           desc: "获取一个专属报名表的链接",
           img: "mine_function_bgpic1@2x.png",
           method: "getLink",
+          params: {
+            link: "registration",
+          },
         },
         {
           label: "业务跟进",
           desc: "我创建的报名表 的情况跟进",
           img: "mine_function_bgpic2@2x.png",
-          path: "",
+          method: "getLink",
+          params: {
+            link: "enrollList",
+          },
         },
         {
           label: "收据中心",
           desc: "开收据和查看已开收据",
           img: "mine_function_bgpic2@2x.png",
-          path: "receiptList",
+          method: "getLink",
+          params: {
+            link: "receipt",
+          },
         },
         {
           label: "发布作业",
           desc: "班主任发布作业任务",
           img: "mine_function_bgpic4@2x.png",
-          path: "",
+          method: "getLink",
+          params: {
+            link: "homeworkPublish",
+          },
         },
       ],
       settingArr: [
@@ -237,18 +249,25 @@ export default {
         this.paperDownloadCount = res.paperDownloadCount || 0;
       });
     },
-    getLink() {
+    getLink({ link = "registration" }, { label }) {
       const userInfo = uni.getStorageSync("userInfo");
-      console.log(userInfo);
-      uni.setClipboardData({
-        data: `https://chuhunet.com/zsbv2-mobile-dev/#/registration?userId=${userInfo.userId}`,
-        success: () => {
-          uni.showToast({
-            title: "复制成功",
-            icon: "success",
-          });
-        },
-      });
+      console.log(link, userInfo);
+      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}?userId=${userInfo.userId}`;
+      if (link === "registration")
+        uni.setClipboardData({
+          data,
+          success: () => {
+            uni.showToast({
+              title: "复制成功",
+              icon: "success",
+            });
+          },
+        });
+      else
+        this.$navTo("h5", {
+          src: data,
+          title: label,
+        });
     },
     getVolunteerList() {
       if (this.isLogin)

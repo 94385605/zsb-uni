@@ -281,7 +281,7 @@ export default {
         const { path = "", method = "", event = "", params = {} } = e || {};
         console.log(path, method, event, params);
         if (path) this.$navTo(path, params);
-        else if (method) this[method](params);
+        else if (method) this[method](params, e);
         else if (event) {
           switch (event) {
             case "service":
