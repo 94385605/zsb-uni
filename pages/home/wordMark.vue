@@ -32,17 +32,18 @@
             @input="handleInput(index)"
           />
         </view>
-        <view class="result-tip" v-if="showResult">
-          <view v-if="isCorrect" class="correct">正确!</view>
-          <view v-else class="incorrect"
-            >错误! 正确答案: {{ wordInfo.word }}</view
-          >
-        </view>
       </view>
       <view class="wordInfo">
         <view class="flex align-center padding-top">
           <!-- <view class="label">{{ wordInfo.type }}</view> -->
           <view class="value">{{ wordInfo.desc }}</view>
+        </view>
+
+        <view class="result-tip" v-if="showResult">
+          <view v-if="isCorrect" class="correct">正确!</view>
+          <view v-else class="incorrect"
+            >错误! 正确答案: {{ wordInfo.word }}</view
+          >
         </view>
       </view>
     </view>
@@ -95,7 +96,7 @@ export default {
       if (wordInfo.type === "completed") {
         uni.showToast({
           title: "单词打卡完成",
-          icon: "success",
+          icon: "none",
         });
         return setTimeout(() => {
           this.$back();
@@ -202,8 +203,7 @@ export default {
       // 显示结果反馈
       uni.showToast({
         title: this.isCorrect ? "正确!" : "错误!",
-        icon: this.isCorrect ? "success" : "error",
-        duration: 1500,
+        icon: "none",
       });
     },
   },
@@ -248,22 +248,19 @@ export default {
     color: #3f81f1;
     padding: 0;
   }
+}
 
-  .result-tip {
-    position: absolute;
-    width: 100%;
-    text-align: center;
-    bottom: -60rpx;
-    left: 0;
-    font-size: 32rpx;
+.result-tip {
+  width: 100%;
+  text-align: center;
+  font-size: 32rpx;
+  margin-top: 30rpx;
+  .correct {
+    color: #4caf50;
+  }
 
-    .correct {
-      color: #4caf50;
-    }
-
-    .incorrect {
-      color: #f44336;
-    }
+  .incorrect {
+    color: #f44336;
   }
 }
 .wordInfo {
