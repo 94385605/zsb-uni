@@ -1,5 +1,5 @@
 <template>
-  <QuiPage title="湘昇本" background="#F4F8FB">
+  <QuiPage title="对照表" background="#F4F8FB">
     <template #topper>
       <view class="flex justify-center bg-white padding">
         <view

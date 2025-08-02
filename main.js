@@ -9,6 +9,7 @@ import {
   SCHOOL_HOST,
   BASE_URL,
   UPLOAD_HOST,
+  BGIMG_HOST,
   QUINN,
 } from "@/utils/define.js";
 
@@ -41,6 +42,7 @@ Vue.prototype.$localHost = LOCAL_HOST;
 Vue.prototype.$schoolHost = SCHOOL_HOST;
 Vue.prototype.$baseUrl = BASE_URL;
 Vue.prototype.$uploadUrl = UPLOAD_HOST;
+Vue.prototype.$bgimgHost = BGIMG_HOST;
 Vue.prototype.$quinn = QUINN;
 
 uni.toast = (props) => {

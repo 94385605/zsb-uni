@@ -61,7 +61,7 @@
           'flex-sub flex flex-direction align-center',
           index !== classList.length - 1 && 'u-border-right',
         ]"
-        @click="handleItem(item)"
+		@click="handleItem(item)"
         style="border-color: #ffffff !important"
       >
         <view class="scoreLabel padding-bottom-xs">
@@ -96,14 +96,14 @@
           :key="index"
           @click="handleItem(item)"
           class="flex flex-direction align-center empItem"
-          :style="{ backgroundImage: `url(${$localHost}${item.img})` }"
+          :style="{ backgroundImage: `url(${$bgimgHost}${item.img})` }"
         >
           <text class="empTitle">{{ item.label }}</text>
           <text class="empDesc">{{ item.desc }}</text>
         </view>
       </view>
       <view class="text-center text-sm text-grey padding-top-sm">
-        © 湖南湘昇本教育科技有限公司 2016-2025 版权所有
+        © 湖南专升本宝典教育科技有限公司 2016-2025 版权所有
       </view>
     </view>
 
@@ -119,44 +119,47 @@ export default {
     return {
       avatar: "head_default@2x.png",
       volunteerList: [],
-      askCount: 0,
-      paperDownloadCount: 0,
       employeeList: [
         {
           label: "获取报名链接",
           desc: "获取一个专属报名表的链接",
           img: "mine_function_bgpic1@2x.png",
           method: "getLink",
-          params: {
-            link: "registration",
-          },
         },
         {
           label: "业务跟进",
           desc: "我创建的报名表 的情况跟进",
           img: "mine_function_bgpic2@2x.png",
-          method: "getLink",
-          params: {
-            link: "enrollList",
-          },
+          path: "",
         },
         {
           label: "收据中心",
           desc: "开收据和查看已开收据",
           img: "mine_function_bgpic2@2x.png",
-          method: "getLink",
-          params: {
-            link: "receipt",
-          },
+          path: "receiptList",
         },
         {
           label: "发布作业",
           desc: "班主任发布作业任务",
           img: "mine_function_bgpic4@2x.png",
-          method: "getLink",
-          params: {
-            link: "homeworkPublish",
-          },
+          path: "",
+        },
+      ],
+      classList: [
+        {
+          label: "我的必修",
+          value: 5,
+		  path: "myTaskWorks",
+        },
+        {
+          label: "我的问答",
+          value: 3,
+		  path: "AiHelper",
+        },
+        {
+          label: "我的下载",
+          value: 33,
+		  path: ""
         },
       ],
       settingArr: [
@@ -215,59 +218,25 @@ export default {
     idInfo() {
       return `ID：${this.userInfo?.userId || "--"}`;
     },
-    classList() {
-      return [
-        {
-          label: "我的必修",
-          value: this.compulsoryWorksCount || 0,
-          path: "myTaskWorks",
-        },
-        {
-          label: "我的问答",
-          value: this.askCount || 0,
-          path: "AiHelper",
-        },
-        {
-          label: "我的下载",
-          value: this.paperDownloadCount || 0,
-          path: "paper",
-        },
-      ];
-    },
   },
   onShow() {
     this.getUserInfo();
     // this.getVolunteerList()
     this.getXkInfo();
-    this.getHomeWorkList();
-    this.getRecord();
   },
   methods: {
-    getRecord() {
-      this.$api["/userRecord/userRecordDetail"]().then((res) => {
-        this.askCount = res.askCount || 0;
-        this.paperDownloadCount = res.paperDownloadCount || 0;
-      });
-    },
-    getLink({ link = "registration" }, { label }) {
+    getLink() {
       const userInfo = uni.getStorageSync("userInfo");
-      console.log(link, userInfo);
-      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}?userId=${userInfo.userId}`;
-      if (link === "registration")
-        uni.setClipboardData({
-          data,
-          success: () => {
-            uni.showToast({
-              title: "复制成功",
-              icon: "success",
-            });
-          },
-        });
-      else
-        this.$navTo("h5", {
-          src: data,
-          title: label,
-        });
+      console.log(userInfo);
+      uni.setClipboardData({
+        data: `https://chuhunet.com/zsbv2-mobile-dev/#/registration?userId=${userInfo.userId}`,
+        success: () => {
+          uni.showToast({
+            title: "复制成功",
+            icon: "success",
+          });
+        },
+      });
     },
     getVolunteerList() {
       if (this.isLogin)

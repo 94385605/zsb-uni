@@ -25,7 +25,7 @@
               >{{ item.studentCount || 0 }}人已学习</text
             >
           </view>
-          <view class="process-btn" @click="handleProcess">开始处理</view>
+          <view class="process-btn" @click="handleProcess(item)">开始处理</view>
         </view>
       </view>
     </view>
@@ -55,7 +55,9 @@ export default {
       this.works = uni.getStorageSync(this.workType) || [];
     },
     handleProcess(item) {
-      this.$emit("process", item);
+      this.$navTo("tasking", {
+        homeworkId: item.homeworkId,
+      });
     },
   },
 };

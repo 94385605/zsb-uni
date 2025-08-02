@@ -1,7 +1,7 @@
 export const GLOBAL_HOST = "https://chuhunet.com";
 
 console.log(
-  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250727143658.apk"}`
+  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250730091844.apk"}`
 );
 
 const ENV = {
@@ -25,6 +25,7 @@ export const UPLOAD_HOST = BASE_URL + "/uploads/";
 export const CDN_HOST = GLOBAL_HOST + "/gk-static/images/";
 // export const CDN_HOST = "/static/imgs/";
 export const LOCAL_HOST = "/static/imgs/";
+export const BGIMG_HOST = "https://chuhunet.com/static/imgs/";
 
 // #endif
 // #ifdef MP-WEIXIN

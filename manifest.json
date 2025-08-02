@@ -1,7 +1,7 @@
 {
-    "name" : "湘昇本",
+    "name" : "专升本宝典",
     "appid" : "__UNI__5F8D11F",
-    "description" : "湘昇本",
+    "description" : "专升本宝典",
     "versionName" : "1.1.0",
     "versionCode" : 110,
     "transformPx" : false,
@@ -17,7 +17,9 @@
             "delay" : 0
         },
         /* 模块配置 */
-        "modules" : {},
+        "modules" : {
+            "VideoPlayer" : {}
+        },
         /* 应用发布信息 */
         "distribute" : {
             /* android打包配置 */
@@ -130,3 +132,5 @@
         }
     }
 }
+/* ios打包配置 *//* SDK配置 */
+

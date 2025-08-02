@@ -1,5 +1,5 @@
 <template>
-  <QuiPage title="湘昇本" background="#F4F8FB">
+  <QuiPage title="专升本宝典" background="#F4F8FB">
     <z-paging
       class="zpagingWrap"
       :fixed="false"

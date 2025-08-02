@@ -119,11 +119,6 @@ export default {
                     .substring(fileName.lastIndexOf(".") + 1)
                     .toLowerCase();
 
-                  // 显示成功下载的提示
-                  uni.showToast({
-                    title: "下载成功",
-                    icon: "success",
-                  });
                   // 根据文件类型处理
                   if (
                     [

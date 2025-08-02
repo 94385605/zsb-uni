@@ -31,8 +31,8 @@
         </view>
       </view>
     </view>
-    <TaskItems ref="compulsoryWorks" />
-    <TaskItems ref="optionalWorks" workType="optionalWorks" />
+    <TaskItems ref="compulsoryWorks"/>
+    <TaskItems ref="optionalWorks" workType="optionalWorks"/>
   </QuiPage>
 </template>
 
@@ -69,12 +69,7 @@ export default {
     },
     handleAskQuestion() {
       this.$navTo("AiHelper");
-    },
-    handleTaskProcess(task) {
-      this.$navTo("tasking", {
-        homeworkId: task.homeworkId,
-      });
-    },
+    }, 
   },
 };
 </script>

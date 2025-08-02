@@ -117,7 +117,7 @@ export default {
       const { background, backgroundImage, $cdnHost = "" } = this;
       if (background) res += `background: ${background};`;
       if (backgroundImage)
-        res += `background-image: url(${LOCAL_HOST}${backgroundImage});`;
+        res += `background-image: url(${this.$bgimgHost}${backgroundImage});`;
       // ,url(//chuhunet.com/api/schoolLogo/31.jpg)
       return res;
     },
