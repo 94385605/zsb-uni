@@ -145,9 +145,7 @@ export default {
         current: urls[index],
       });
     },
-    onMatching(category = 0) {
-      this.$navTo("AiHelper", {});
-    },
+    onMatching(category = 0) {},
     handleVolDetail(item) {
       this.$navTo("volunteerDetail", {
         formType: "volunteer",

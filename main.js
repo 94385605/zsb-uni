@@ -22,6 +22,7 @@ import {
   $reLaunch,
   $pagesMap,
   $vol,
+  $toH5,
 } from "@/utils/index.js";
 
 // #ifndef VUE3
@@ -36,6 +37,7 @@ Vue.prototype.$navTo = $navTo;
 Vue.prototype.$redTo = $redTo;
 Vue.prototype.$back = $back;
 Vue.prototype.$reLaunch = $reLaunch;
+Vue.prototype.$toH5 = $toH5;
 Vue.prototype.$moment = moment;
 Vue.prototype.$cdnHost = CDN_HOST;
 Vue.prototype.$localHost = LOCAL_HOST;

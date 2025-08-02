@@ -243,6 +243,14 @@ export default {
     console.log("version", v);
   },
   methods: {
+    onMatching(category = 0) {
+		const { scoreArr } = this;
+		console.log(scoreArr)
+		if(scoreArr.some(e=>e.value=='--')) return uni.toast('请完整信息')
+		this.$navTo("AiHelper", {
+		  message: 	`${scoreArr[0].value}地区今年${scoreArr[2].value}专升本考生${scoreArr[1].value}分有哪些适合的本科学校`
+		});
+	},
     getUserScore() {
       this.$api["/userScore/userScoreDetail"]().then((res) => {
         this.userScore = res;

@@ -16,10 +16,12 @@
 		},
 		computed: {
 			webViewSrc() {
+				const token = uni.getStorageSync('token')
 				let res = this.src || DEF[this.h5] || ''
 				if (!res.includes('?')) res += '?'
-				res += `t=${parseInt((+new Date())/60000)}`
-				return res
+				res += `&t=${parseInt((+new Date())/60000)}&token=${token}`
+				console.log('h5-url: ', res);
+				return res;
 			},
 		},
 		watch: {

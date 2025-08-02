@@ -32,6 +32,8 @@ export const BGIMG_HOST = "https://chuhunet.com/static/imgs/";
 export const CDN_HOST = GLOBAL_HOST + "/gk-static/images/";
 // #endif
 
+export const H5_HOST = "https://chuhunet.com/zsb-h5/#"
+
 export const SCHOOL_HOST = GLOBAL_HOST + "/api/schoolLogo/";
 
 export const AGREEMENT = GLOBAL_HOST + "/gk-static/html/agreement.html";
