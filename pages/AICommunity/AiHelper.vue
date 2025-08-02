@@ -1,7 +1,7 @@
 <template>
   <QuiPage
     :back="true"
-    title="专升本宝典教育AI助手"
+    title="湘昇本教育AI助手"
     backgroundImage="ai_chat_bgpic@2x.png"
     headerBackground="rgba(0,0,0,0)"
     :scrollIntoView="scrollInto"
@@ -31,19 +31,27 @@
           <view class="message">
             <view class="content" v-html="renderMarkdown(item.content)"></view>
             <view class="actions">
-              <!-- <view class="action-item">
-				  1
+              <view class="action-item">
+                <QuiImg
+                  src="/static/imgs/thumb_up.png"
+                  width="40rpx"
+                  height="40rpx"
+                ></QuiImg>
               </view>
               <view class="action-item">
-                0
-              </view> -->
-              <!-- <view class="action-item">
+                <QuiImg
+                  src="/static/imgs/thumb_down.png"
+                  width="40rpx"
+                  height="40rpx"
+                ></QuiImg>
+              </view>
+              <view class="action-item">
                 <QuiImg
                   src="/static/imgs/copy.png"
                   width="40rpx"
                   height="40rpx"
                 ></QuiImg>
-              </view> -->
+              </view>
             </view>
           </view>
         </view>
@@ -87,7 +95,6 @@
 
 <script>
 import { marked } from "marked";
-import { StreamRequest } from "./StreamReq.js";
 
 // 配置marked选项，增强安全性
 marked.setOptions({
@@ -107,7 +114,6 @@ export default {
   onLoad(e) {
     const { message } = e;
     if (message) {
-      console.log("aaa0", message);
       this.messages.unshift({
         type: "user",
         content: message,
@@ -184,36 +190,9 @@ export default {
       // 调用流式API
       this.fetchStreamResponse(aiMessageIndex);
     },
-    // 使用自定义原生插件
-    async fetchStreamResponse(messageIndex) {
-      let questions = [];
-      const { messages } = this;
-      for (let index = messages.length - 1; index >= 0; index--) {
-        if (messages[index].type === "user" && questions.length < 5) {
-          questions.unshift(messages[index].content);
-        }
-      }
-      // 假设你把StreamRequest放在'@/utlis/StreamRequest.js'
-      try {
-        const requestTask = await StreamRequest({
-          messages: questions,
-        });
-        // 返回请求头信息
-        // requestTask.onHeadersReceived((e) => {
-        //   console.log(e);
-        // });
 
-        // 成功回调 返回流传输信息 返回arrayBuffer
-        // requestTask.onChunkReceived((e) => {
-        //   console.log(e);
-        // });
-      } catch (err) {
-        console.log(err);
-      }
-    },
     // 处理流式响应
-    fetchStreamResponse1(messageIndex) {
-      console.log("aaaa1");
+    fetchStreamResponse(messageIndex) {
       this.aiIng = true;
       // 创建URL对象
       const apiUrl = `${this.$baseUrl}/aiAssistant/ask`;
@@ -225,32 +204,7 @@ export default {
           questions.unshift(messages[index].content);
         }
       }
-      console.log("aaa2");
-      uni.request({
-        url: apiUrl,
-        method: "POST",
-        header: {
-          Accept: "text/event-stream",
-          "Content-Type": "application/json;charset=UTF-8",
-          Authorization: uni.getStorageSync("token") || "",
-        },
-        enableChunked: true,
-        dataType: "text",
-        data: {
-          messages: questions,
-        },
-        onChunkReceived: (chunk) => {
-          console.log("chunk", chunk);
-        },
-        success: (res) => {
-          console.log("aaa333", res);
-        },
-        fail: (error) => {
-          console.error("请求错误:", error);
-        },
-      });
-      return;
-      // 发起uni.request请求
+
       // 发起fetch请求
       fetch(apiUrl, {
         method: "POST",
@@ -277,9 +231,7 @@ export default {
           let buffer = "";
 
           while (true) {
-            const data = await reader.read();
-            console.log("aaa4444", data);
-            const { done, value } = data;
+            const { done, value } = await reader.read();
             if (done) {
               this.aiIng = false;
               break;
@@ -376,19 +328,15 @@ export default {
     font-weight: 600;
     line-height: 1.4;
   }
-
   h1 {
     font-size: 36rpx;
   }
-
   h2 {
     font-size: 34rpx;
   }
-
   h3 {
     font-size: 32rpx;
   }
-
   h4 {
     font-size: 30rpx;
   }
@@ -553,7 +501,6 @@ export default {
   position: relative;
   z-index: 2;
   padding: 20rpx;
-
   .ai_robot {
     position: absolute;
     top: -70rpx;
