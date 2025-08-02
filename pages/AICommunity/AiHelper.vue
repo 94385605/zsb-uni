@@ -30,29 +30,7 @@
         <view class="chat-item ai" v-else>
           <view class="message">
             <view class="content" v-html="renderMarkdown(item.content)"></view>
-            <view class="actions">
-              <view class="action-item">
-                <QuiImg
-                  src="/static/imgs/thumb_up.png"
-                  width="40rpx"
-                  height="40rpx"
-                ></QuiImg>
-              </view>
-              <view class="action-item">
-                <QuiImg
-                  src="/static/imgs/thumb_down.png"
-                  width="40rpx"
-                  height="40rpx"
-                ></QuiImg>
-              </view>
-              <view class="action-item">
-                <QuiImg
-                  src="/static/imgs/copy.png"
-                  width="40rpx"
-                  height="40rpx"
-                ></QuiImg>
-              </view>
-            </view>
+            <view class="actions"> </view>
           </view>
         </view>
       </block>
@@ -193,6 +171,38 @@ export default {
 
     // 处理流式响应
     fetchStreamResponse(messageIndex) {
+      this.uniReq(messageIndex);
+      // this.h5Fetch(messageIndex);
+    },
+    uniReq(messageIndex) {
+      const apiUrl = `${this.$baseUrl}/aiAssistant/ask`;
+      let questions = [];
+      const { messages } = this;
+      for (let index = messages.length - 1; index >= 0; index--) {
+        if (messages[index].type === "user" && questions.length < 5) {
+          questions.unshift(messages[index].content);
+        }
+      }
+      uni.request({
+        url: apiUrl,
+        method: "POST",
+        header: {
+          "Content-Type": "application/json",
+          Authorization: uni.getStorageSync("token") || "",
+        },
+        data: {
+          messages: questions,
+        },
+        success: async (res) => {
+          console.log("aaa3", res);
+        },
+        fail: (error) => {
+          console.error("请求错误:", error);
+        },
+        complete: () => {},
+      });
+    },
+    h5Fetch(messageIndex) {
       this.aiIng = true;
       // 创建URL对象
       const apiUrl = `${this.$baseUrl}/aiAssistant/ask`;
