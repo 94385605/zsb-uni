@@ -70,7 +70,7 @@ export default {
 .task-item {
   display: flex;
   background-color: #ffffff;
-  margin-bottom: 20rpx;
+  margin-bottom: 35rpx;
 
   .task-image {
     width: 160rpx;

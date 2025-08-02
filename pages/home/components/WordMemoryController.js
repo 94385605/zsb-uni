@@ -65,7 +65,34 @@ class WordMemoryController {
       this.writtenWordIds = JSON.parse(writtenWordIds);
     }
   }
+  /**
+   * 获取单词总数
+   * @return {Number} - 单词总数
+   */
+  getTotalCount() {
+    return this.wordList.length || 0;
+  }
 
+  /**
+   * 获取当前学习进度
+   * @return {Object} - 包含当前位置和总数的对象
+   */
+  getCurrentProgress() {
+    // 根据已记忆和已默写的单词计算当前位置
+    const memorizedCount = this.memorizedWordIds.length;
+    const writtenCount = this.writtenWordIds.length;
+
+    // 当前位置是已记忆和已默写的总和
+    const currentPosition = memorizedCount + writtenCount;
+
+    return {
+      current: currentPosition,
+      total: this.getTotalCount(),
+      percent: this.getTotalCount()
+        ? Math.floor((currentPosition / this.getTotalCount()) * 100)
+        : 0,
+    };
+  }
   /**
    * 获取一个随机数
    * @param {Number} max - 最大值

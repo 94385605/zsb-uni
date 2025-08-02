@@ -5,7 +5,7 @@
     headerBackground="rgba(255,255,255,0)"
   >
     <template #topper>
-      <view class="padding-lg"></view>
+      <view class="padding-lg"> </view>
     </template>
     <view class="h-full bg-white radius margin-lr-lg padding-sm">
       <view class="word" v-if="wordInfo.type === 'memory'">
@@ -75,6 +75,10 @@ export default {
     },
     wordEmptyStr() {
       return this.wordInfo.wordEmpty.split("");
+    },
+    progress() {
+      if (!this.controller) return {};
+      return this.controller.getCurrentProgress();
     },
   },
   onLoad() {

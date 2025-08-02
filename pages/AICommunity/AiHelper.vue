@@ -337,6 +337,7 @@ export default {
 <style lang="scss" scoped>
 .chat-list {
   padding-bottom: 140rpx;
+  padding-top: 15rpx;
 }
 
 /* Markdown内容样式 */
@@ -453,8 +454,7 @@ export default {
 
 .chat-item {
   display: flex;
-  margin-bottom: 20rpx;
-  margin-top: 20rpx;
+  margin-bottom: 30rpx;
   width: 100%;
 
   &.ai {

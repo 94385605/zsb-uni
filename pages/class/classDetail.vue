@@ -19,6 +19,7 @@
         :src="$uploadUrl + videoInfo.file[0]"
         @error="videoErrorCallback"
         controls
+        @loadedmetadata="onVideoLoaded"
         class="margin-top-lg radius w-full"
       ></video>
       <view class="margin-top-sm text-black text-lg text-bold">
@@ -30,14 +31,14 @@
       <view
         class="margin-top-lg padding-bottom-xs text-gray text-sm u-border-bottom"
       >
-        视频时长：29:09
+        视频时长：{{ videoDuration }}
       </view>
-      <view class="margin-top text-df" style="color: #1e3b62"> 学习进度 </view>
+      <!-- <view class="margin-top text-df" style="color: #1e3b62"> 学习进度 </view>
       <u-line-progress
         class="margin-top-xs"
         :percentage="30"
         activeColor="#3F81F1"
-      ></u-line-progress>
+      ></u-line-progress> -->
     </view>
   </QuiPage>
 </template>
@@ -50,6 +51,7 @@ export default {
     return {
       videoInfo: null,
       isCollect: false,
+      videoDuration: "",
     };
   },
   computed: {},
@@ -58,6 +60,27 @@ export default {
     this.getDetail();
   },
   methods: {
+    onVideoLoaded(e) {
+      // 获取视频时长（单位：秒）
+      const duration = e.detail.duration;
+      // 转换为时分秒格式
+      this.videoDuration = this.formatDuration(duration);
+    },
+
+    // 格式化时间为时:分:秒
+    formatDuration(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = Math.floor(seconds % 60);
+
+      return [
+        hours > 0 ? String(hours).padStart(2, "0") : "",
+        String(minutes).padStart(2, "0"),
+        String(secs).padStart(2, "0"),
+      ]
+        .filter(Boolean)
+        .join(":");
+    },
     handleCollect() {
       if (this.isCollect) {
         this.$api["/collect/deleteCollect"]({
