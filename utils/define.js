@@ -1,7 +1,7 @@
 export const GLOBAL_HOST = "https://chuhunet.com";
 
 console.log(
-  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250802134556.apk"}`
+  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250802143938.apk"}`
 );
 
 const ENV = {
@@ -32,7 +32,7 @@ export const BGIMG_HOST = "https://chuhunet.com/static/imgs/";
 export const CDN_HOST = GLOBAL_HOST + "/gk-static/images/";
 // #endif
 
-export const H5_HOST = "https://chuhunet.com/zsb-h5/#"
+export const H5_HOST = "https://chuhunet.com/zsb-h5/#";
 
 export const SCHOOL_HOST = GLOBAL_HOST + "/api/schoolLogo/";
 

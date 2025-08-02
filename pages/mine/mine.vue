@@ -210,7 +210,10 @@ export default {
   },
   computed: {
     showEmployee() {
-      return !`${this.userInfo.roleCode}`.toLowerCase().includes("student");
+      return (
+        this.userInfo.roleCode &&
+        !`${this.userInfo.roleCode}`.toLowerCase().includes("student")
+      );
     },
     idInfo() {
       return `ID：${this.userInfo?.userId || "--"}`;

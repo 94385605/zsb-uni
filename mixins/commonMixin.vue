@@ -262,7 +262,12 @@ export default {
     },
     // 通用点击
     handleItem(e = {}) {
-      if (["setting"].includes(e?.path) && !this.isLogin) {
+      if (
+        ["setting", "receiptList", "myTaskWorks", "AiHelper", "paper"].includes(
+          e?.path
+        ) &&
+        !this.isLogin
+      ) {
         return uni.showModal({
           title: "温馨提示",
           content: "请先前往登录",
