@@ -3,6 +3,9 @@
     <view class="section-title padding-bottom-sm">
       {{ `我的${workType === "compulsoryWorks" ? "必修" : "选修"}任务` }}
     </view>
+    <view v-if="works.length === 0" class="flex justify-center padding">
+      <text>暂无任务</text>
+    </view>
     <view class="task-item" v-for="item in works" :key="item.homeworkId">
       <QuiImg
         src="https://chuhunet.com/xsb/uploads/4628f7cb-8188-43b3-a83b-d7e303b9cb7d.png"

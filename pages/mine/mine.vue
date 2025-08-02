@@ -88,7 +88,7 @@
       </view>
     </view>
 
-    <view class="mineBox">
+    <view class="mineBox" v-if="showEmployee">
       <view class="sectionTitle"> 员工功能 </view>
       <view class="iconWrap-2">
         <view
@@ -153,10 +153,7 @@ export default {
           label: "发布作业",
           desc: "班主任发布作业任务",
           img: "mine_function_bgpic4@2x.png",
-          method: "getLink",
-          params: {
-            link: "homeworkPublish",
-          },
+          path: "subWork",
         },
       ],
       settingArr: [
@@ -212,6 +209,9 @@ export default {
     };
   },
   computed: {
+    showEmployee() {
+      return !`${this.userInfo.roleCode}`.toLowerCase().includes("student");
+    },
     idInfo() {
       return `ID：${this.userInfo?.userId || "--"}`;
     },

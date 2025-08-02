@@ -25,6 +25,7 @@ const pagesConfig = [
 	"pages/home/wordMark",
 	"pages/home/scoreSegment",
 	"pages/home/planDetail",
+	"pages/mine/subWork",
 	"pages/mine/login",
 	"pages/mine/register",
 	"pages/AICommunity/tasking",

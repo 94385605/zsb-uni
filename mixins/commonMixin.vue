@@ -107,33 +107,29 @@ export default {
   },
   methods: {
     getHomeWorkList() {
-      this.$api["homeworkHomeworkList"](
+      this.$api["/homework/mobile/homeworkList"](
         {
+          type: "require",
           pageSize: 10000,
         },
         { loading: "" }
       ).then((res) => {
-        const compulsoryWorks = [];
-        const optionalWorks = [];
-        (res?.rows?.length || 0) &&
-          res.rows.forEach((item) => {
-            if (item.reqireStatus === "require") {
-              compulsoryWorks.push(item);
-            } else {
-              optionalWorks.push(item);
-            }
-          });
-        uni.setStorageSync("compulsoryWorks", compulsoryWorks);
-        uni.setStorageSync("optionalWorks", optionalWorks);
-        this.compulsoryWorksCount = compulsoryWorks.length || 0;
-        this.getHomwWorkDone();
+        uni.setStorageSync("compulsoryWorks", res.rows || []);
+        this.compulsoryWorksCount = res.rows.length || 0;
+        const compulsoryWorks = this.$refs.compulsoryWorks;
+        compulsoryWorks && compulsoryWorks.setWorks();
       });
-    },
-    getHomwWorkDone() {
-      const compulsoryWorks = this.$refs.compulsoryWorks;
-      compulsoryWorks && compulsoryWorks.setWorks();
-      const optionalWorks = this.$refs.optionalWorks;
-      optionalWorks && optionalWorks.setWorks();
+      this.$api["/homework/mobile/homeworkList"](
+        {
+          type: "un-require",
+          pageSize: 10000,
+        },
+        { loading: "" }
+      ).then((res) => {
+        uni.setStorageSync("optionalWorks", res.rows || []);
+        const optionalWorks = this.$refs.optionalWorks;
+        optionalWorks && optionalWorks.setWorks();
+      });
     },
     handleVip() {
       if (!this.isLogin) return this.$navTo("login");

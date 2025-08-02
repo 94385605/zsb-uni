@@ -50,6 +50,7 @@ const getList = [
   "/collect/collectList", // 收藏列表
   "/collect/collectDetail", // 收藏详情
   "/homework/homeworkList", //
+  "/homework/mobile/homeworkList", //
   "/homework/homeworkDetail", // 作业详情
   "/receipt/receiptList",
   "/paper/paperList",
@@ -58,6 +59,7 @@ const getList = [
   "/userRecord/userRecordDetail",
 ];
 const postList = [
+  "/homework/addHomework",
   "/aiAssistant/ask",
   "/homework/submitHomework", // 提交作业
   "/collect/addCollect", // 添加收藏
