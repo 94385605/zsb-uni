@@ -102,9 +102,10 @@
           <text class="empDesc">{{ item.desc }}</text>
         </view>
       </view>
-      <view class="text-center text-sm text-grey padding-top-sm">
-        © 湖南湘昇本教育科技有限公司 2016-2025 版权所有
-      </view>
+    </view>
+
+    <view class="text-center text-sm text-grey padding-top-sm">
+      © 湖南湘昇本教育科技有限公司 2016-2025 版权所有
     </view>
 
     <u-modal v-bind="modal" v-on="modal.on"></u-modal>

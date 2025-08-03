@@ -35,7 +35,7 @@
       </view>
     </view>
     <view class="bg-white margin-bottom-sm padding">
-      <view class="text-bold text-black margin-bottom">校园风光</view>
+      <view class="text-bold text-lg text-black margin-bottom">校园风光</view>
       <scroll-view
         style="white-space: nowrap"
         :scroll-y="false"
@@ -51,7 +51,49 @@
         </image>
       </scroll-view>
     </view>
-    <template v-if="Object.keys(provinceMap).length && schoolId">
+    <view class="bg-white margin-bottom-sm padding">
+      <view class="text-bold text-lg text-black margin-bottom">招生计划</view>
+      <view class="text-center" v-if="admissionList.length === 0"
+        >暂无数据</view
+      >
+      <view
+        v-for="(item, index) in admissionList"
+        :key="index"
+        style="color: #1e3b62"
+      >
+        <view class="text-bold text-black margin-bottom-xs">{{
+          item.bkSpecial
+        }}</view>
+        <view class="flex align-center padding-bottom-xs">
+          <view style="width: 180rpx; color: #92a4bb">招生计划：</view>
+          <view
+            >{{ item.year }}年&nbsp;{{ item.thisYearYdmissionsNumber }}人</view
+          >
+          <text class="padding-lr-xs">|</text>
+          <view
+            >{{ item.year - 1 }}年&nbsp;{{
+              item.lastYearAdmissionsNumber
+            }}人</view
+          >
+        </view>
+        <view class="flex align-center padding-bottom-xs">
+          <view style="width: 180rpx; color: #92a4bb">最低分数线：</view>
+          <view>{{ item.year }}年&nbsp;{{ item.thisYearScore || "--" }}分</view>
+          <text class="padding-lr-xs">|</text>
+          <view
+            >{{ item.year - 1 }}年&nbsp;{{ item.lastYearScore || "--" }}分</view
+          >
+        </view>
+        <view class="flex">
+          <view style="width: 180rpx; color: #92a4bb; white-space: nowrap"
+            >考试科目：</view
+          >
+          <view class="flex-sub">{{ item.subjects }}</view>
+        </view>
+        <view class="solid-bottom padding-top margin-bottom"></view>
+      </view>
+    </view>
+    <!-- <template v-if="Object.keys(provinceMap).length && schoolId">
       <view class="bg-white padding-top margin-bottom-sm">
         <view class="text-bold text-black margin-left">历史分数线</view>
         <view class="solid-bottom">
@@ -73,8 +115,8 @@
           :provinceMap="provinceMap"
           :schoolId="schoolId"
         />
-      </view>
-      <view class="bg-white padding-top margin-bottom-sm">
+      </view> -->
+    <!-- <view class="bg-white padding-top margin-bottom-sm">
         <view class="text-bold text-black margin-left">招生计划</view>
         <detailPlan
           :batchMap="batchMap"
@@ -82,7 +124,7 @@
           :schoolId="schoolId"
         />
       </view>
-    </template>
+    </template>-->
   </QuiPage>
 </template>
 
@@ -102,6 +144,9 @@ export default {
     return {
       intoView: "view_",
       scoreIndex: 0,
+      admissionList: [],
+      pageNumber: 1,
+      pageSize: 10,
       scoreTabs: [
         {
           name: "录取分数线",
@@ -146,8 +191,29 @@ export default {
     await this.getBatch();
     this.getDetail();
     this.getImgList();
+    this.getAdmissionList();
   },
   methods: {
+    async getAdmissionList() {
+      const { schoolId, pageNumber, pageSize } = this;
+      this.$api["/admissions/admissionList"](
+        {
+          school_id: schoolId,
+          pageNumber,
+          pageSize: 1000,
+        },
+        {
+          loading: false,
+        }
+      ).then((res) => {
+        if (pageNumber === 1) {
+          this.admissionList = res.rows;
+        } else {
+          this.admissionList = [...this.admissionList, ...res.rows];
+        }
+        this.rowsCount = res.count;
+      });
+    },
     changTab({ index }) {
       this.scoreIndex = index;
     },

@@ -57,6 +57,7 @@ const getList = [
   "/paper/paperDetail",
   "/dict/dictList",
   "/userRecord/userRecordDetail",
+  "/admissions/admissionList",
 ];
 const postList = [
   "/homework/addHomework",
