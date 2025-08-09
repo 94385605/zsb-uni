@@ -1,12 +1,8 @@
 <template>
   <view class="class-item bg-white padding-sm radius" @click="onItem">
     <view class="class-image">
-      <QuiImg
-        :src="$uploadUrl + classInfo.coverImg"
-        width="100%"
-        height="245rpx"
-        mode="aspectFill"
-      ></QuiImg>
+      <QuiImg src="video_cover.png" width="100%" mode="widthFix"></QuiImg>
+      <view class="classTitle">{{ classInfo.title }}</view>
       <text class="student-count">{{ classInfo.views }}人学过</text>
     </view>
     <view class="class-title flex-sub">{{ classInfo.title }}</view>
@@ -75,6 +71,24 @@ export default {
     position: relative;
     overflow: hidden;
     border-radius: 16rpx;
+    .classTitle {
+      position: absolute;
+      width: 80%;
+      top: 50%;
+      transform: translateY(-65%);
+      left: 10%;
+      font-weight: 600;
+      font-size: 34rpx;
+      color: #ffffff;
+      text-align: center;
+      font-style: normal;
+      text-transform: none;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
 
     image {
       width: 100%;

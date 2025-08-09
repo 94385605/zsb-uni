@@ -19,7 +19,6 @@
         :key="`${index}${item.name}`"
         :item="item"
         :index="index"
-        @click="onPageItem(item)"
       />
     </z-paging>
   </QuiPage>

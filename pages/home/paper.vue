@@ -17,7 +17,6 @@
         class="padding margin-sm bg-white radius-sm flex justify-between align-center"
         v-for="(item, index) in pagingSource"
         :key="`${index}`"
-        @click="onPageItem(item)"
       >
         <view class="flex-sub flex flex-direction justify-center">
           <view class="text-df text-bold text-black">{{ item.paperName }}</view>
@@ -35,11 +34,21 @@
             type="primary"
             shape="circle"
             size="small"
-            text="下载"
+            text="发送到邮箱"
+            @click="sendEmail(item)"
           ></u-button>
         </view>
       </view>
     </z-paging>
+    <u-modal
+      :show="modalShow"
+      :title="title"
+      @confirm="confirm"
+      @cancel="modalShow = false"
+      showCancelButton
+    >
+      <u-input v-model="email" placeholder="请输入邮箱" />
+    </u-modal>
   </QuiPage>
 </template>
 
@@ -53,6 +62,10 @@ export default {
       subList: [],
       current: 0,
       subjectId: "",
+      modalShow: false,
+      title: "请输入邮箱",
+      email: "",
+      paperId: "",
     };
   },
   computed: {
@@ -64,6 +77,16 @@ export default {
     this.getTabs();
   },
   methods: {
+    confirm() {
+      this.$api["/paper/downloadPaper"]({
+        paperId: this.paperId,
+        email: this.email,
+      }).then(() => {
+        uni.setStorageSync("email", this.email);
+        this.$toast("发送成功");
+        this.modalShow = false;
+      });
+    },
     formatQuery(pageNumber, pageSize) {
       const params = {
         pageNumber,
@@ -91,6 +114,14 @@ export default {
     clickTab(item) {
       this.subjectId = item?.value;
       this.reload();
+    },
+    sendEmail(item) {
+      const { files = [] } = item;
+      const url = this.$uploadUrl + files[0];
+      console.log(url);
+      this.modalShow = true;
+      this.paperId = item.paperId;
+      this.email = uni.getStorageSync("email") || "";
     },
     onPageItem(item) {
       console.log(item);

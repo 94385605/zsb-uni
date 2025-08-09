@@ -52,8 +52,7 @@ export default {
 
 <style lang="scss" scoped>
 .class-wrapper {
-  margin-top: 15rpx;
-  padding: 20rpx;
+  padding: 15rpx;
   font-family: PingFang SC, PingFang SC;
 
   .class-title {
@@ -65,7 +64,7 @@ export default {
   .class-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20rpx;
+    gap: 15rpx;
   }
 }
 </style>

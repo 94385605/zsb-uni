@@ -21,61 +21,12 @@
           <text>查看适合你的本科学校</text>
         </view>
         <!-- 分数匹配 -->
-        <view
-          :class="[
-            'bg-white margin-lr margin-bottom padding scoreBox',
-            isScore && 'isScore',
-          ]"
-        >
-          <view class="editBox">
-            <u-icon
-              @click="onEditScore"
-              name="edit-pen"
-              size="18"
-              color="#4B99FF"
-            ></u-icon>
-          </view>
-          <view class="padding-bottom flex justify-around align-center">
-            <view
-              v-for="(item, index) in scoreArr"
-              :key="index"
-              :class="[
-                'flex-sub flex flex-direction align-center',
-                index !== scoreArr.length - 1 && 'u-border-right',
-              ]"
-            >
-              <view class="scoreLabel padding-bottom-xs">
-                {{ item.label }}
-              </view>
-              <view class="scoreValue">
-                {{ item.value }}
-              </view>
-            </view>
-          </view>
+        <view :class="['margin-lr margin-bottom padding scoreBox']">
           <view
-            @click="onEditScore"
-            class="radius-sm padding flex flex-direction align-center"
-            style="background: rgba(75, 117, 255, 0.1)"
-            v-if="!isScore"
-          >
-            <view class="flex align-center">
-              <text class="text-info">去完善信息</text>
-              <QuiImg
-                src="arrow_right_purple@2x.png"
-                width="38rpx"
-                height="38rpx"
-              ></QuiImg>
-            </view>
-            <view class="padding-top-xs" style="color: #4b75ff">
-              快来完善资料，开启你的志愿规划吧～
-            </view>
-          </view>
-          <view
-            v-if="isScore"
             class="school-btn flex justify-center align-center margin-top"
             @click="onMatching"
           >
-            AI智能匹配本科学校
+            院校专业查询
           </view>
         </view>
       </view>
@@ -159,14 +110,14 @@ export default {
           path: "major",
         },
         {
-          label: "对照表",
+          label: "线下课",
           img: "home_table",
-          path: "ComparisonMajor",
+          path: "offlineClass",
         },
         {
           label: "单词打卡",
           img: "home_word",
-          path: "wordMark",
+          path: "dailyWord",
         },
         {
           label: "试卷下载",
@@ -244,13 +195,14 @@ export default {
   },
   methods: {
     onMatching(category = 0) {
-		const { scoreArr } = this;
-		console.log(scoreArr)
-		if(scoreArr.some(e=>e.value=='--')) return uni.toast('请完整信息')
-		this.$navTo("AiHelper", {
-		  message: 	`${scoreArr[0].value}地区今年${scoreArr[2].value}专升本考生${scoreArr[1].value}分有哪些适合的本科学校`
-		});
-	},
+      return this.$navTo("ComparisonMajor");
+      const { scoreArr } = this;
+      console.log(scoreArr);
+      if (scoreArr.some((e) => e.value == "--")) return uni.toast("请完整信息");
+      this.$navTo("AiHelper", {
+        message: `${scoreArr[0].value}地区今年${scoreArr[2].value}专升本考生${scoreArr[1].value}分有哪些适合的本科学校`,
+      });
+    },
     getUserScore() {
       this.$api["/userScore/userScoreDetail"]().then((res) => {
         this.userScore = res;
@@ -342,9 +294,6 @@ export default {
 
 <style lang="scss">
 .scoreBox {
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 31rpx 31rpx 46rpx 46rpx;
-  border: 2rpx solid #ffffff;
   position: relative;
   font-family: PingFang SC, PingFang SC;
   .editBox {

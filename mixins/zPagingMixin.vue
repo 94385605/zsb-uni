@@ -160,6 +160,10 @@ export default {
     formatOptsFn() {
       return {};
     },
+    clickTab(item) {
+      this.tabCurrent = item.index;
+      this.reload();
+    },
     async queryList() {
       const { apiHost, apiList, apiOpts } = this;
       const params = await this.formatQueryFn(...arguments);

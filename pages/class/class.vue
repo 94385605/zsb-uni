@@ -3,7 +3,6 @@
     <template #header>
       <view></view>
     </template>
-    <QuiImg src="classTop.png" width="750rpx" height="335rpx"></QuiImg>
 
     <!-- <view
       class="flex justify-between padding bg-white radius relative"
@@ -32,6 +31,8 @@
       v-model="pagingSource"
       @query="queryList"
     >
+      <QuiImg src="classTop.png" width="750rpx" height="335rpx"></QuiImg>
+
       <view class="class-wrapper">
         <view class="class-title"> 会员免费视频课程 </view>
         <view class="class-list">
@@ -101,7 +102,7 @@ export default {
 
 <style lang="scss" scoped>
 .class-wrapper {
-  padding: 30rpx;
+  padding: 20rpx 15rpx;
   background-color: #fff;
   border-radius: 31rpx;
   margin-top: 15rpx;
@@ -116,7 +117,7 @@ export default {
   .class-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30rpx;
+    gap: 0;
   }
 }
 </style>

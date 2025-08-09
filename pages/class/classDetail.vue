@@ -20,6 +20,7 @@
         @error="videoErrorCallback"
         controls
         @loadedmetadata="onVideoLoaded"
+        :poster="$uploadUrl + videoInfo.coverImg"
         class="margin-top-lg radius w-full"
       ></video>
       <view class="margin-top-sm text-black text-lg text-bold">

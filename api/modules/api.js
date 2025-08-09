@@ -14,6 +14,8 @@ const getList = [
   "/video/videoList",
   "/video/videoDetail",
   "/words/dkWordList",
+  "/dkWords/dkWordsList",
+  "/dkWords/myDkWordRecordList",
   "/userScore/userScoreDetail", // 用户分数详情
   "/school/schoolList", // 学校列表
   "/comparison/zkMajors", // 对照表查询
@@ -58,8 +60,13 @@ const getList = [
   "/dict/dictList",
   "/userRecord/userRecordDetail",
   "/admissions/admissionList",
+  "/words/wordList",
+  "/offlineCourse/studentOfflineCourseList",
+  "/offlineCourse/myOfflineCourseCount",
 ];
 const postList = [
+  "/paper/downloadPaper",
+  "/dkWords/uploadDkWordRecord",
   "/homework/addHomework",
   "/aiAssistant/ask",
   "/homework/submitHomework", // 提交作业

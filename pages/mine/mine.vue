@@ -120,7 +120,7 @@ export default {
     return {
       avatar: "head_default@2x.png",
       volunteerList: [],
-      askCount: 0,
+      offlineClassCount: 0,
       paperDownloadCount: 0,
       employeeList: [
         {
@@ -227,9 +227,9 @@ export default {
           path: "myTaskWorks",
         },
         {
-          label: "我的问答",
-          value: this.askCount || 0,
-          path: "AiHelper",
+          label: "我的线下课",
+          value: this.offlineClassCount || 0,
+          path: "offlineClass",
         },
         {
           label: "我的下载",
@@ -249,14 +249,16 @@ export default {
   methods: {
     getRecord() {
       this.$api["/userRecord/userRecordDetail"]().then((res) => {
-        this.askCount = res.askCount || 0;
         this.paperDownloadCount = res.paperDownloadCount || 0;
+      });
+      this.$api["/offlineCourse/myOfflineCourseCount"]().then((res) => {
+        this.offlineClassCount = res.count || 0;
       });
     },
     getLink({ link = "registration" }, { label }) {
       const userInfo = uni.getStorageSync("userInfo");
       console.log(link, userInfo);
-      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}?userId=${userInfo.userId}`;
+      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}?userId=${userInfo.userId}&n=湘昇本报名表`;
       if (link === "registration")
         uni.setClipboardData({
           data,
