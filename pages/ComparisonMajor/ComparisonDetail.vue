@@ -1,5 +1,5 @@
 <template>
-  <QuiPage title="对照表详情" background="#F4F8FB">
+  <QuiPage title="本科大类选择" background="#F4F8FB">
     <template #topper>
       <view class="padding padding-lr-lg bg-white marginbo">
         当前专科专业：<text class="text-bold text-black">{{ majorName }}</text>

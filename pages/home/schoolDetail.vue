@@ -52,7 +52,13 @@
       </scroll-view>
     </view>
     <view class="bg-white margin-bottom-sm padding">
-      <view class="text-bold text-lg text-black margin-bottom">招生计划</view>
+      <view class="flex justify-between align-center margin-bottom">
+        <view class="text-bold text-lg text-black flex-sub">招生计划</view>
+        <view>
+          <QuiSorter @click="togglePopup('year')" :title="`${year}`" />
+        </view>
+      </view>
+
       <view class="text-center" v-if="admissionList.length === 0"
         >暂无数据</view
       >
@@ -93,48 +99,24 @@
         <view class="solid-bottom padding-top margin-bottom"></view>
       </view>
     </view>
-    <!-- <template v-if="Object.keys(provinceMap).length && schoolId">
-      <view class="bg-white padding-top margin-bottom-sm">
-        <view class="text-bold text-black margin-left">历史分数线</view>
-        <view class="solid-bottom">
-          <u-tabs
-            :current="scoreIndex"
-            :list="scoreTabs"
-            @change="changTab"
-          ></u-tabs>
-        </view>
-        <detailScore
-          v-show="scoreIndex === 0"
-          :batchMap="batchMap"
-          :provinceMap="provinceMap"
-          :schoolId="schoolId"
-        />
-        <detailMajorScore
-          v-show="scoreIndex === 1"
-          :batchMap="batchMap"
-          :provinceMap="provinceMap"
-          :schoolId="schoolId"
-        />
-      </view> -->
-    <!-- <view class="bg-white padding-top margin-bottom-sm">
-        <view class="text-bold text-black margin-left">招生计划</view>
-        <detailPlan
-          :batchMap="batchMap"
-          :provinceMap="provinceMap"
-          :schoolId="schoolId"
-        />
-      </view>
-    </template>-->
+    <u-picker
+      :defaultIndex="defaultIndex"
+      :show="popupShow"
+      @cancel="closePopup"
+      @confirm="onConfirm"
+      :columns="pickerOpts"
+    ></u-picker>
   </QuiPage>
 </template>
 
 <script>
 import commonMixin from "@/mixins/commonMixin.vue";
+import zPagingMixin from "@/mixins/zPagingMixin.vue";
 import detailPlan from "./components/detailPlan.vue";
 import detailScore from "./components/detailScore.vue";
 import detailMajorScore from "./components/detailMajorScore.vue";
 export default {
-  mixins: [commonMixin],
+  mixins: [commonMixin, zPagingMixin],
   components: {
     detailPlan,
     detailScore,
@@ -147,6 +129,8 @@ export default {
       admissionList: [],
       pageNumber: 1,
       pageSize: 10,
+      year: "2025",
+      years: [],
       scoreTabs: [
         {
           name: "录取分数线",
@@ -176,6 +160,21 @@ export default {
     };
   },
   computed: {
+    pickerOpts() {
+      let res = [];
+      let { popType } = this;
+      switch (popType) {
+        case "year":
+          res = ["2025", "2024", "2023", "2022"].map((value) => ({
+            value,
+            text: value,
+          }));
+          break;
+        default:
+          break;
+      }
+      return [res];
+    },
     schoolImgs() {
       return (this.schoolInfo?.schoolImg || []).map((e) => e.url);
     },
@@ -183,6 +182,11 @@ export default {
       const { $schoolHost = "", school = {} } = this;
       if (school.school_id) return `${$schoolHost + school.school_id}.jpg`;
       return `https://www.yunhounet.com/api/volunteerImg/icon-avatar-grey.png`;
+    },
+  },
+  watch: {
+    year() {
+      this.getAdmissionList();
     },
   },
   async onLoad(options) {
@@ -194,6 +198,9 @@ export default {
     this.getAdmissionList();
   },
   methods: {
+    onConfirm({ value }) {
+      this.confirmPop(this.popType, value[0]?.value || value[0]);
+    },
     async getAdmissionList() {
       const { schoolId, pageNumber, pageSize } = this;
       this.$api["/admissions/admissionList"](
@@ -201,6 +208,7 @@ export default {
           school_id: schoolId,
           pageNumber,
           pageSize: 1000,
+          year: this.year,
         },
         {
           loading: false,

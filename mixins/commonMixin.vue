@@ -263,9 +263,15 @@ export default {
     // 通用点击
     handleItem(e = {}) {
       if (
-        ["setting", "receiptList", "myTaskWorks", "AiHelper", "paper"].includes(
-          e?.path
-        ) &&
+        [
+          "setting",
+          "receiptList",
+          "myTaskWorks",
+          "AiHelper",
+          "paper",
+          "offlineClass",
+          "dailyWord",
+        ].includes(e?.path) &&
         !this.isLogin
       ) {
         return uni.showModal({
@@ -278,7 +284,7 @@ export default {
       }
       try {
         const { path = "", method = "", event = "", params = {} } = e || {};
-        console.log(path, method, event, params);
+        // console.log(path, method, event, params);
         if (path) this.$navTo(path, params);
         else if (method) this[method](params, e);
         else if (event) {
@@ -290,8 +296,8 @@ export default {
               break;
           }
         } else uni.toast("敬请期待");
-      } catch (e) {
-        console.log(e);
+      } catch (err) {
+        uni.toast(JSON.stringify(err));
       }
     },
     onChangeProvince(val) {

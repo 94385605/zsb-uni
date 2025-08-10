@@ -1,5 +1,5 @@
 <template>
-  <QuiPage title="对照表" background="#F4F8FB">
+  <QuiPage title="专科专业选择" background="#F4F8FB">
     <template #topper>
       <view class="flex justify-center bg-white padding">
         <view
@@ -24,6 +24,7 @@
       :fixed="false"
       ref="pagingRef"
       auto-show-back-to-top
+      :default-page-size="15"
       back-to-top-bottom="50rpx"
       v-model="pagingSource"
       @query="queryList"
