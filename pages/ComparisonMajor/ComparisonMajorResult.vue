@@ -26,7 +26,11 @@
           >{{ $moment().format("YYYY") }}专升本招生院校</text
         >
       </view>
-      <scroll-view style="height: 60vh" class="padding-lr-xs padding-tb">
+      <scroll-view
+        scroll-y
+        style="height: 60vh"
+        class="padding-lr-xs padding-tb"
+      >
         <view class="" v-if="dataList.length">
           <view class="table-cell header padding-0">
             <view class="cell-item" style="text-align: left; flex: 1.5">

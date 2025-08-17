@@ -1,5 +1,7 @@
 {
   "dependencies": {
-    "marked": "^16.1.1"
+    "form-data": "^4.0.4",
+    "marked": "^16.1.1",
+    "qrcode-terminal": "^0.12.0"
   }
 }

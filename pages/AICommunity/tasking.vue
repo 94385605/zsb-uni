@@ -22,25 +22,11 @@
       </view>
     </template>
     <view class="uploaderWrap">
-      <view class="flex flex-direction uploader">
-        <u-upload
-          :fileList="fileListTask"
-          @afterRead="afterRead"
-          @delete="deletePic"
-          name="Task"
-          multiple
-          :maxCount="10"
-        >
-          <view class="flex flex-direction align-center">
-            <QuiImg
-              src="pic_upload@2x.png"
-              width="137.4rpx"
-              height="137.4rpx"
-            ></QuiImg>
-            <text class="text-blue margin-top-xs text-sm"> 上传作业图片 </text>
-          </view>
-        </u-upload>
-      </view>
+      <QuiUploader
+        accept="image"
+        :count="10"
+        @fileListChange="onFileListChange"
+      />
     </view>
     <template #footer>
       <view class="subTxt">
@@ -60,7 +46,7 @@ export default {
     return {
       homeworkId: "",
       taskDetail: {},
-      fileListTask: [],
+      files: [],
     };
   },
   onLoad(e) {
@@ -69,14 +55,14 @@ export default {
   },
   methods: {
     onSubmit() {
-      console.log(this.fileListTask);
-      if (!this.fileListTask.length) {
+      console.log(this.files);
+      if (!this.files.length) {
         this.$u.toast("请上传作业图片");
         return;
       }
       this.$api["/homework/submitHomework"]({
         homeworkId: this.homeworkId,
-        files: this.fileListTask.map((item) => item.url),
+        files: this.files.map((item) => item.url),
       }).then((res) => {
         uni.showModal({
           title: "提交成功",
@@ -89,65 +75,8 @@ export default {
         });
       });
     },
-    // 删除图片
-    deletePic(event) {
-      this[`fileList${event.name}`].splice(event.index, 1);
-    },
-    // 新增图片
-    async afterRead(event) {
-      // 当设置 multiple 为 true 时, file 为数组格式，否则为对象格式
-      let lists = [].concat(event.file);
-      let fileListLen = this[`fileList${event.name}`].length;
-      lists.map((item) => {
-        this[`fileList${event.name}`].push({
-          ...item,
-          status: "uploading",
-          message: "上传中",
-        });
-      });
-      for (let i = 0; i < lists.length; i++) {
-        const result = await this.uploadFilePromise(lists[i].url);
-        let item = this[`fileList${event.name}`][fileListLen];
-        this[`fileList${event.name}`].splice(
-          fileListLen,
-          1,
-          Object.assign(item, {
-            status: "success",
-            message: "",
-            url: result,
-          })
-        );
-        fileListLen++;
-      }
-    },
-    uploadFilePromise(url) {
-      return new Promise((resolve, reject) => {
-        let a = uni.uploadFile({
-          url: this.$baseUrl + "/common/upload", // 仅为示例，非真实的接口地址
-          filePath: url,
-          name: "file",
-          formData: {},
-          header: {
-            token: uni.getStorageSync("token"),
-          },
-          success: (res) => {
-            setTimeout(() => {
-              try {
-                const result = JSON.parse(res.data);
-                resolve(result.data.url);
-              } catch (error) {
-                resolve(res.data);
-              }
-            }, 1000);
-          },
-        });
-      });
-    },
-    previewImage(urls, current) {
-      uni.previewImage({
-        urls,
-        current,
-      });
+    onFileListChange(e) {
+      this.files = e;
     },
     getTaskDetail() {
       this.$api["homeworkHomeworkDetail"]({

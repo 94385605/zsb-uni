@@ -17,8 +17,7 @@
         <u--input
           v-model="phoneNum"
           maxlength="11"
-          type="tel"
-          placeholder="请输入您的手机号"
+          placeholder="请输入您的用户名"
           border="none"
           clearable
         >
@@ -103,7 +102,7 @@ export default {
   methods: {
     debuglogin() {
       // #ifdef H5
-      this.phoneNum = "18674385426";
+      this.phoneNum = "admin"; // "18674385426";
       this.password = "123456";
       this.agreeBox = [""];
       setTimeout(() => {
