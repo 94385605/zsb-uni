@@ -136,12 +136,12 @@ export default {
       tabIndex: 0,
       tabList: [
         {
-          name: "本科专业",
-          value: 1,
-        },
-        {
           name: "专科专业",
           value: 2,
+        },
+        {
+          name: "本科专业",
+          value: 1,
         },
       ],
     };

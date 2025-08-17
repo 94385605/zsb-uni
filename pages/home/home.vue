@@ -175,11 +175,7 @@ export default {
       ];
     },
   },
-  watch: {
-    isLogin(v) {
-      v && this.getNewsFn();
-    },
-  },
+  watch: {},
   onShow() {
     this.getUserInfo();
     this.getUserScore();
@@ -192,6 +188,7 @@ export default {
     channel = plus.runtime.channel || "h5";
     // #endif
     console.log("version", v);
+    this.getNewsFn();
   },
   methods: {
     onMatching(category = 0) {

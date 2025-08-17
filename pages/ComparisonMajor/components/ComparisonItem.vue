@@ -1,9 +1,6 @@
 <template>
-  <view
-    class="padding margin-lr-sm margin-top-sm bg-white radius"
-    @click="onItem(item)"
-  >
-    <view class="flex justify-between align-center">
+  <view class="padding margin-lr-sm margin-top-sm bg-white radius">
+    <view class="flex justify-between align-center" @click="onItem(item)">
       <text class="text-df text-black text-bold">{{ item.name }}</text>
       <u-icon
         :name="show ? 'arrow-down' : 'arrow-right'"
@@ -13,11 +10,12 @@
     </view>
     <view v-show="show">
       <view
-        class="padding-top-xs padding-left-xs"
-        v-for="(item, index) in item.children"
-        :key="`${index}`"
+        class="padding-top-sm padding-left-sm"
+        v-for="(e, i) in item.children"
+        :key="`${i}`"
+        @click="onMajorItem(e)"
       >
-        {{ item.name }}
+        {{ e.name }}
       </view>
     </view>
   </view>
@@ -42,8 +40,14 @@ export default {
   },
   methods: {
     onItem(item) {
-      this.$emit("click", item);
-      this.show = !this.show;
+      // this.show = !this.show;
+      uni.setStorageSync("ComparisonMajorResult", item?.children || []);
+      this.$navTo("ComparisonMajorResult");
+    },
+    onMajorItem({ name = "" }) {
+      this.$navTo("ComparisonSchool", {
+        name,
+      });
     },
   },
 };

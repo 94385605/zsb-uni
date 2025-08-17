@@ -1,7 +1,7 @@
 <template>
   <QuiPage title="院校详情" scrollY>
     <view class="bg-white margin-bottom-sm">
-      <view class="flex align-center padding-lg header">
+      <view class="flex align-center padding-lg school-header">
         <image style="height: 100rpx; width: 100rpx" :src="imgSrc" mode="">
         </image>
         <view class="flex-sub padding-lr-sm">
@@ -58,71 +58,41 @@
           <QuiSorter @click="togglePopup('year')" :title="`${year}`" />
         </view>
       </view>
-      <view class="overflow-x-auto">
-        <view class="" style="width: 1500rpx" v-if="admissionList.length">
-          <view class="table-cell header padding-0">
-            <view class="cell-item"> 专业名称</view>
-            <view class="cell-item" style="text-align: left; flex: 2">
-              招生计划</view
-            >
-            <view class="cell-item" style="text-align: left; flex: 2">
-              分数线</view
-            >
-            <view class="cell-item"> 学费</view>
-          </view>
-          <view
-            v-for="(item, index) in admissionList"
-            :key="index"
-            class="score-item"
+      <view class="" v-if="admissionList.length">
+        <view class="table-cell header padding-0">
+          <view class="cell-item" style="text-align: left; flex: 1.5">
+            专业名称</view
           >
-            <view class="table-cell">
-              <view class="cell-item">
-                {{ item.bkSpecial }}
-              </view>
-              <view
-                class="cell-item flex align-center"
-                style="text-align: left; flex: 2"
-              >
-                <view
-                  >{{ item.year }}年&nbsp;{{
-                    item.thisYearYdmissionsNumber || "--"
-                  }}人</view
-                >
-                <text class="padding-lr-xs">|</text>
-                <view
-                  >{{ item.year - 1 }}年&nbsp;{{
-                    item.lastYearAdmissionsNumber || "--"
-                  }}人</view
-                >
-              </view>
-              <view
-                class="cell-item flex align-center"
-                style="text-align: left; flex: 2"
-              >
-                <view
-                  >{{ item.year }}年&nbsp;{{
-                    item.thisYearScore || "--"
-                  }}分</view
-                >
-                <text class="padding-lr-xs">|</text>
-                <view
-                  >{{ item.year - 1 }}年&nbsp;{{
-                    item.lastYearScore || "--"
-                  }}分</view
-                >
-              </view>
-              <view class="cell-item">
-                {{ item.schoolFee || "--" }}
-              </view>
+          <view class="cell-item"> 招生计划</view>
+          <view class="cell-item"> 分数线</view>
+          <view class="cell-item"> 学费</view>
+        </view>
+        <view
+          v-for="(item, index) in admissionList"
+          :key="index"
+          class="score-item"
+        >
+          <view class="table-cell">
+            <view class="cell-item" style="text-align: left; flex: 1.5">
+              {{ item.bkSpecial }}
+            </view>
+            <view class="cell-item">
+              {{ item.thisYearYdmissionsNumber || "--" }}
+            </view>
+            <view class="cell-item">
+              {{ item.thisYearScore || "--" }}
+            </view>
+            <view class="cell-item">
+              {{ item.schoolFee || "--" }}
             </view>
           </view>
         </view>
-        <view
-          class="text-center text-gray flex justify-center align-center padding-top-lg padding-bottom-xl"
-          v-else
-        >
-          暂无数据
-        </view>
+      </view>
+      <view
+        class="text-center text-gray flex justify-center align-center padding-top-lg padding-bottom-xl"
+        v-else
+      >
+        暂无数据
       </view>
       <view class="text-bold text-lg text-black flex-sub margin-tb"
         >考试科目</view
@@ -134,6 +104,7 @@
             <view class="cell-item" style="text-align: left; flex: 2">
               考试科目</view
             >
+            <view class="cell-item"> 考纲</view>
           </view>
           <view
             v-for="(item, index) in admissionList"
@@ -146,6 +117,13 @@
               </view>
               <view class="cell-item" style="text-align: left; flex: 2">
                 {{ item.subjects || "--" }}
+              </view>
+              <view
+                class="cell-item flex align-center justify-center"
+                style="color: #3f81f1"
+                @click="onViewKg(item)"
+              >
+                查看
               </view>
             </view>
           </view>
@@ -257,6 +235,14 @@ export default {
     this.getAdmissionList();
   },
   methods: {
+    onViewKg({ bkSpecial }) {
+      const { name } = this.school;
+      this.$navTo("schoolKg", {
+        schoolName: name,
+        bkSpecial,
+        year: this.year,
+      });
+    },
     onConfirm({ value }) {
       this.confirmPop(this.popType, value[0]?.value || value[0]);
     },
@@ -327,7 +313,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.header {
+.table-cell.header {
+  .cell-item {
+    background-color: #3f81f1;
+    color: white;
+    font-weight: normal;
+  }
+}
+.school-header {
   .name {
     font-size: 30rpx;
     line-height: 30rpx;

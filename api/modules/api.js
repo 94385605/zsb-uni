@@ -11,6 +11,9 @@ const formatUrl = (url, opts) => {
 };
 
 const getList = [
+  "/video/videoPermission",
+  "/admissions/kgList",
+  "/comparison/getSchoolsByBkMajor",
   "/video/videoList",
   "/video/videoDetail",
   "/words/dkWordList",
@@ -59,12 +62,14 @@ const getList = [
   "/paper/paperDetail",
   "/dict/dictList",
   "/userRecord/userRecordDetail",
-  "/admissions/admissionList",
   "/words/wordList",
   "/offlineCourse/studentOfflineCourseList",
   "/offlineCourse/myOfflineCourseCount",
 ];
 const postList = [
+  "/receipt/addNewReceipt",
+  "/user/addUser",
+  "/user/deleteUser",
   "/paper/downloadPaper",
   "/dkWords/uploadDkWordRecord",
   "/homework/addHomework",

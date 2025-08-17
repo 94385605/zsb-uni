@@ -1,9 +1,8 @@
 <template>
-  <QuiPage
-    title="课件详情"
-    :background="bgBlueLg"
-    headerBackground="rgba(255,255,255,0)"
-  >
+  <QuiPage title="课件详情" background="#fff">
+    <template #header v-if="isWebview">
+      <view></view>
+    </template>
     <template #right>
       <view
         :class="isCollect ? 'text-red' : 'text-blue'"
@@ -12,11 +11,21 @@
         {{ isCollect ? "已收藏" : "收藏" }}
       </view>
     </template>
+    <view
+      v-if="isWebview"
+      :class="[
+        isCollect ? 'text-red' : 'text-blue',
+        'padding-top-xl padding-right flex justify-end align-center',
+      ]"
+      @click="handleCollect"
+    >
+      {{ isCollect ? "已收藏" : "收藏" }}
+    </view>
     <view v-if="videoInfo" class="padding">
       <video
         v-if="videoInfo.file.length"
         id="classVideo"
-        :src="$uploadUrl + videoInfo.file[0]"
+        :src="videoUrl"
         @error="videoErrorCallback"
         controls
         @loadedmetadata="onVideoLoaded"
@@ -29,11 +38,11 @@
       <view class="margin-top-xs text-gray text-sm">
         {{ videoInfo.desc }}
       </view>
-      <view
+      <!-- <view
         class="margin-top-lg padding-bottom-xs text-gray text-sm u-border-bottom"
       >
         视频时长：{{ videoDuration }}
-      </view>
+      </view> -->
       <!-- <view class="margin-top text-df" style="color: #1e3b62"> 学习进度 </view>
       <u-line-progress
         class="margin-top-xs"
@@ -53,14 +62,29 @@ export default {
       videoInfo: null,
       isCollect: false,
       videoDuration: "",
+      isWebview: false,
     };
   },
-  computed: {},
+  computed: {
+    videoUrl() {
+      // 删除末尾斜杠，避免双斜杠问题
+      const baseUrl = this.$uploadUrl.endsWith("/")
+        ? this.$uploadUrl.slice(0, -1)
+        : this.$uploadUrl;
+      return baseUrl + encodeURIComponent(this.videoInfo.file[0]);
+    },
+  },
   onLoad(options) {
+    this.isWebview = options.isWebview || "";
     this.videoId = options.videoId;
     this.getDetail();
   },
   methods: {
+    oncopy(text) {
+      uni.setClipboardData({
+        data: text,
+      });
+    },
     onVideoLoaded(e) {
       // 获取视频时长（单位：秒）
       const duration = e.detail.duration;
@@ -99,8 +123,9 @@ export default {
         uni.toast("收藏成功");
       });
     },
-    videoErrorCallback() {
+    videoErrorCallback(e) {
       uni.toast("视频加载失败");
+      this.oncopy(JSON.stringify(e));
     },
     getDetail() {
       this.$api["/video/videoDetail"]({

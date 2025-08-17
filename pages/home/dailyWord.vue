@@ -5,11 +5,8 @@
     header-background="rgba(0,0,0,0)"
     backgroundImage="mine_bgpic@2x.png"
   >
-    <view
-      class="h-full bg-white overflow-y-auto padding"
-      style="border-radius: 25rpx 25rpx 0 0; box-sizing: border-box"
-    >
-      <view v-for="(item, index) in wordList" :key="index">
+    <view class="bg-white padding-lr padding-top-xl">
+      <view class="bg-white" v-for="(item, index) in wordList" :key="index">
         <view
           v-if="isWriting"
           style="
@@ -33,15 +30,6 @@
         class="flex align-center justify-center padding bg-white u-border-top"
       >
         <template v-if="isWriting">
-          <u-button
-            @click="isWriting = false"
-            type="primary"
-            plain
-            class="margin-right-sm flex-sub"
-            shape="circle"
-          >
-            取消
-          </u-button>
           <u-upload @afterRead="afterRead" name="Uploader" :maxCount="1">
             <view
               class="flex flex-direction align-center"
@@ -49,7 +37,7 @@
             >
               <u-button
                 @click="startWriting"
-                style="flex: 1; width: 520rpx"
+                style="flex: 1; width: 690rpx"
                 type="primary"
                 shape="circle"
                 icon="camera"
@@ -139,7 +127,7 @@ export default {
       this.getWords();
     },
     startWriting() {
-      this.isWriting = true;
+      return this.$navTo("dailyWordIng");
     },
     // 新增图片
     async afterRead(event) {

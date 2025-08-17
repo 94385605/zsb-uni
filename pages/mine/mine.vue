@@ -145,10 +145,7 @@ export default {
           label: "收据中心",
           desc: "开收据和查看已开收据",
           img: "mine_function_bgpic2@2x.png",
-          method: "getLink",
-          params: {
-            link: "receipt",
-          },
+          path: 'receiptList'
         },
         {
           label: "发布作业",

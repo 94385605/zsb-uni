@@ -29,6 +29,7 @@
             v-model="searchValue"
             @confirm="search()"
             @clear="search()"
+            @input="search()"
           >
           </u--input>
         </view>

@@ -35,6 +35,8 @@
 </template>
 
 <script>
+import { H5_HOST } from "@/utils/define.js";
+import { pagesMap } from "@/utils/pagesMap.js";
 export default {
   name: "ClassItem",
   props: {
@@ -50,6 +52,16 @@ export default {
   },
   methods: {
     onItem() {
+      this.$api["/video/videoPermission"]({
+        videoId: this.classInfo.videoId,
+      }).then((res) => {
+        if (res?.canWatch) {
+          this.$navTo("classDetail", {
+            videoId: this.classInfo.videoId,
+          });
+        } else uni.toast("暂无权限");
+      });
+      return;
       this.$navTo("classDetail", {
         videoId: this.classInfo.videoId,
       });

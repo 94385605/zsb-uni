@@ -371,6 +371,46 @@
 				"navigationStyle": "custom",
 				"disableScroll": true
 			}
+		},
+		{
+			"path" : "pages/ComparisonMajor/ComparisonSchool",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/home/dailyWordIng",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/home/schoolKg",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/index/test",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
+		},
+		{
+			"path" : "pages/ComparisonMajor/ComparisonMajorResult",
+			"style" : 
+			{
+				"navigationStyle": "custom",
+				"disableScroll": true
+			}
 		}
 	],
 	"globalStyle": {

@@ -62,6 +62,16 @@
       </u-checkbox-group>
     </view>
     <view class="loginBtn" @click="handleSubmit()"> 登录 </view>
+    <view
+      class="flex justify-end align-center padding-lr-xl text-sm margin-top-xl"
+      style="color: #646464"
+    >
+      <view class="">
+        没有账号？去<text class="loginTextBlue" @click="$navTo('register')"
+          >注册</text
+        >
+      </view>
+    </view>
     <u-modal v-bind="modal" v-on="modal.on">
       <view class="text-left">
         请阅读并同意<text class="loginTextBlue" @click="agreement()"
