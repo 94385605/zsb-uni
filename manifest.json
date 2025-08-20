@@ -19,7 +19,8 @@
         /* 模块配置 */
         "modules" : {
             "VideoPlayer" : {},
-            "Camera" : {}
+            "Camera" : {},
+            "Share" : {}
         },
         /* 应用发布信息 */
         "distribute" : {
@@ -56,7 +57,7 @@
                 "oauth" : {},
                 "share" : {
                     "weixin" : {
-                        "appid" : "wx9c46c1d29ad88da5",
+                        "appid" : "wx8428bcaffc809a36",
                         "UniversalLinks" : ""
                     }
                 },

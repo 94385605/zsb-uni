@@ -11,6 +11,8 @@ const formatUrl = (url, opts) => {
 };
 
 const getList = [
+  "/common/getRandomPhoneNumber",
+  "/common/updateAppConfig",
   "/video/videoPermission",
   "/admissions/kgList",
   "/comparison/getSchoolsByBkMajor",

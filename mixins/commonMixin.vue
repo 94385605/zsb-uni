@@ -55,10 +55,8 @@ export default {
       utilNatures: [],
       utilFeatures: [],
       isAllow: false,
-      corpId: "ww87e454537690e2e0",
-      cordUrl: "https://work.weixin.qq.com/kfid/kfcffe200779f48ddb3",
-      wxCode: "ww94fab61a64fc00fc",
-      wxUrl: "https://work.weixin.qq.com/kfid/kfc7d36cf41682c1ae1",
+      corpId: "wwc120a6d3ca8008f2",
+      cordUrl: "https://work.weixin.qq.com/kfid/kfc48dc2890451f8323",
       iosPayShow: false,
       isIos: false,
       xkInfo: {},
@@ -339,12 +337,21 @@ export default {
       this[key].show = false;
     },
     handleService() {
-      this.showModal({
-        content: `即将前往客服?`,
-        confirm: () => {
-          this.hideModal();
-          this.goService();
-        },
+      this.$api["/common/getRandomPhoneNumber"]().then((res) => {
+        console.log(res);
+        if (res?.phoneNumber) {
+          uni.makePhoneCall({
+            phoneNumber: res.phoneNumber,
+          });
+        } else {
+          this.showModal({
+            content: `即将前往客服?`,
+            confirm: () => {
+              this.hideModal();
+              this.goService();
+            },
+          });
+        }
       });
     },
     // 跳客服

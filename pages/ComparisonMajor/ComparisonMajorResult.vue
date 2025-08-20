@@ -60,7 +60,7 @@
                 {{ item.thisYearYdmissionsNumber || "--" }}
               </view>
               <view class="cell-item">
-                {{ item.schoolFee || "--" }}
+                {{ item.thisYearScore || "--" }}
               </view>
             </view>
           </view>

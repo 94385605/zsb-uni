@@ -5,17 +5,14 @@
     </template>
     <view class="relative">
       <view class="absolute" style="z-index: 1; top: 0; left: 0; right: 0">
-        <QuiImg
-          src="home_bgpic@2x.png"
-          width="750rpx"
-          height="610.7rpx"
-        ></QuiImg>
+        <QuiImg src="home_bgpic.png" width="750rpx" height="610.7rpx"></QuiImg>
       </view>
       <!-- 顶部 -->
       <view class="padding-top relative" style="z-index: 2">
         <u-status-bar></u-status-bar>
         <view
-          class="padding-lr margin-top-xl padding-top-xl padding-bottom-xl text-school"
+          class="padding-lr padding-bottom-xl text-school"
+          style="margin-top: 260rpx"
         >
           <!-- <text class="text-orange">50</text> -->
           <text>查看适合你的本科学校</text>

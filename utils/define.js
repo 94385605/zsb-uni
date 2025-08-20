@@ -1,7 +1,7 @@
 export const GLOBAL_HOST = "https://chuhunet.com";
 
 console.log(
-  `https://chuhunet.com/gk-static/apk/${"__UNI__5F8D11F__20250817173846.apk"}`
+  `https://chuhunet.com/gk-static/apk/${"Gen_818.apk"}`
 );
 
 const ENV = {
