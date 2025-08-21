@@ -12,7 +12,6 @@ const formatUrl = (url, opts) => {
 
 const getList = [
   "/common/getRandomPhoneNumber",
-  "/common/updateAppConfig",
   "/video/videoPermission",
   "/admissions/kgList",
   "/comparison/getSchoolsByBkMajor",
@@ -71,6 +70,7 @@ const getList = [
 const postList = [
   "/receipt/addNewReceipt",
   "/user/addUser",
+  "/common/updateAppConfig", // openPhonestatus
   "/user/deleteUser",
   "/paper/downloadPaper",
   "/dkWords/uploadDkWordRecord",

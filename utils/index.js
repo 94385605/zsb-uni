@@ -23,7 +23,7 @@ export function router(
         pagesMap["h5"] +
         "?" +
         query2string({
-          title: query.title || "专升本宝典AI助手",
+          title: query.title || "专升本考试宝典AI助手",
           src:
             H5_HOST +
             pagesMap[page] +
@@ -70,7 +70,7 @@ export function $back() {
 export function $toH5(page = "", query = {}, fn = $navTo) {
   if (pagesMap[page])
     fn("h5", {
-      title: query?.title || "专升本宝典",
+      title: query?.title || "专升本考试宝典",
       src: H5_HOST + pagesMap[page] + "?" + query2string(query),
     });
   else {

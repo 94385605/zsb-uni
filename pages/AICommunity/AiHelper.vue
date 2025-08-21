@@ -86,7 +86,7 @@ export default {
   components: {},
   data() {
     return {
-      title: "专升本宝典AI助手",
+      title: "专升本考试宝典AI助手",
       scrollInto: "",
       messageInput: "",
       messages: [],

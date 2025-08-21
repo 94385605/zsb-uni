@@ -129,7 +129,10 @@ export default {
         {
           label: "学习记录",
           img: "home_record",
-          path: "",
+          method: "getLink",
+          params: {
+            link: "dataView",
+          },
         },
         {
           label: "在线客服",
@@ -188,6 +191,13 @@ export default {
     this.getNewsFn();
   },
   methods: {
+    getLink({ link = "registration" }, { label }) {
+      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}`;
+      this.$navTo("h5", {
+        src: data,
+        title: "我的学习记录",
+      });
+    },
     onMatching(category = 0) {
       return this.$navTo("ComparisonMajor");
       const { scoreArr } = this;

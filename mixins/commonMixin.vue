@@ -337,21 +337,12 @@ export default {
       this[key].show = false;
     },
     handleService() {
-      this.$api["/common/getRandomPhoneNumber"]().then((res) => {
-        console.log(res);
-        if (res?.phoneNumber) {
-          uni.makePhoneCall({
-            phoneNumber: res.phoneNumber,
-          });
-        } else {
-          this.showModal({
-            content: `即将前往客服?`,
-            confirm: () => {
-              this.hideModal();
-              this.goService();
-            },
-          });
-        }
+      this.showModal({
+        content: `即将前往客服?`,
+        confirm: () => {
+          this.hideModal();
+          this.goService();
+        },
       });
     },
     // 跳客服
