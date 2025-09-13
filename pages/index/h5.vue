@@ -1,5 +1,21 @@
 <template>
-  <web-view :update-title="false" :src="webViewSrc"></web-view>
+  <view class="h5-container">
+    <!-- loading遮罩层 -->
+    <view class="loading-overlay" v-if="loading">
+      <view class="loading-content">
+        <view class="loading-icon"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+    </view>
+
+    <!-- WebView -->
+    <web-view
+      :update-title="false"
+      :src="webViewSrc"
+      @message="handleMessage"
+      @load="handleLoaded"
+    ></web-view>
+  </view>
 </template>
 
 <script>
@@ -12,6 +28,7 @@ export default {
       h5: "",
       src: "",
       title: "",
+      loading: true, // 默认加载状态为true
     };
   },
   computed: {
@@ -29,12 +46,15 @@ export default {
     title: {
       immediate: true,
       handler(title) {
-        if (title)
-          setTimeout(() => {
-            uni.setNavigationBarTitle({
-              title,
-            });
-          }, 100);
+        const obj = {
+          AGREEMENT: "服务协议",
+          PRIVACY: "隐私协议",
+        };
+        setTimeout(() => {
+          uni.setNavigationBarTitle({
+            title: title || obj[this.h5] || "专升本考试宝典",
+          });
+        }, 100);
       },
     },
   },
@@ -44,9 +64,74 @@ export default {
   },
   mounted() {
     console.log(this.webViewSrc);
+    // 设置超时，如果10秒后还没加载完，也隐藏loading
+    setTimeout(() => {
+      this.loading = false;
+    }, 10000);
   },
-  methods: {},
+  methods: {
+    // WebView加载完成
+    handleLoaded(e) {
+      console.log("网页加载完成");
+      // 关闭loading
+      this.loading = false;
+    },
+
+    // 处理WebView消息
+    handleMessage(e) {
+      console.log("收到WebView消息", e.detail);
+    },
+  },
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.h5-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 6rpx solid #f1f1f1;
+  border-top-color: #5e7cfe;
+  animation: spin 1s infinite linear;
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+</style>

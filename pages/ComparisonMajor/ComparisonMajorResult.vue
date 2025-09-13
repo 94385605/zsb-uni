@@ -4,7 +4,7 @@
       class="padding margin bg-white radius flex align-center justify-between"
       v-for="(item, index) in majorResult"
       :key="`${index}`"
-      @click="onMajorItem(item)"
+      @click="onMajorItem(item, true)"
     >
       <text>{{ item.name }}</text>
       <u-icon name="arrow-right"></u-icon>
@@ -22,14 +22,25 @@
         class="flex justify-center align-center padding-top padding-lr-sm text-lg text-bold"
       >
         <text class="text-blue">{{ bkSpecial }}</text>
-        <text class="padding-left-xs"
-          >{{ $moment().format("YYYY") }}专升本招生院校</text
+        <text class="padding-left-xs">{{ year }}专升本招生院校</text>
+      </view>
+      <view class="flex padding-lr-sm padding-top-xs">
+        <view
+          v-for="(item, index) in years"
+          :key="`${index}`"
+          @click="onYearClick(item)"
+          :class="[
+            'flex-sub padding-lr-xs padding-tb-xs margin-xs flex justify-center align-center radius-xs',
+            year === item ? 'bg-blue text-white' : 'bg-gray',
+          ]"
         >
+          <text>{{ item }}</text>
+        </view>
       </view>
       <scroll-view
         scroll-y
         style="height: 60vh"
-        class="padding-lr-xs padding-tb"
+        class="padding-lr-xs padding-bottom padding-top-xs"
       >
         <view class="" v-if="dataList.length">
           <view class="table-cell header padding-0">
@@ -39,10 +50,8 @@
             <view class="cell-item" style="text-align: left; flex: 1.5">
               考试科目</view
             >
-            <view class="cell-item">
-              {{ $moment().format("YYYY") }}招生计划</view
-            >
-            <view class="cell-item"> {{ $moment().format("YYYY") }}分数线</view>
+            <view class="cell-item"> {{ year }}招生计划</view>
+            <view class="cell-item"> {{ year }}分数线</view>
           </view>
           <view
             v-for="(item, index) in dataList"
@@ -84,8 +93,11 @@ export default {
   data() {
     return {
       majorResult: [],
+      year: "2025",
+      years: ["2025", "2024", "2023", "2022"],
       dataList: [],
       bkSpecial: "",
+      majorItem: null,
     };
   },
   computed: {},
@@ -93,14 +105,19 @@ export default {
     this.majorResult = uni.getStorageSync("ComparisonMajorResult");
   },
   methods: {
-    onMajorItem(item) {
+    onYearClick(item) {
+      this.year = item;
+      this.onMajorItem(this.majorItem);
+    },
+    onMajorItem(item, show = false) {
+      this.majorItem = JSON.parse(JSON.stringify(item));
       this.bkSpecial = item.name;
       this.$api["/admissions/admissionList"]({
         bkSpecial: item.name,
-        year: "2025",
+        year: this.year,
       }).then((res) => {
         this.dataList = res?.rows || [];
-        this.togglePopup();
+        show && this.togglePopup();
       });
     },
   },

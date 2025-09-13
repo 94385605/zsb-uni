@@ -26,6 +26,16 @@
       ></u--input>
     </view>
     <view class="itemInfo">
+      <text class="itemLabel">收款金额</text>
+      <u--input
+        class="scoreInput"
+        clearable
+        type="number"
+        placeholder="请输入收款金额"
+        v-model="actualReceivables"
+      ></u--input>
+    </view>
+    <view class="itemInfo">
       <text class="itemLabel">备注</text>
       <u--textarea v-model="remark" placeholder="请输入备注"></u--textarea>
     </view>
@@ -39,6 +49,7 @@
         />
       </view>
     </view>
+    <u-modal ref="modal" v-bind="modal" v-on="modal.on"></u-modal>
   </QuiPage>
 </template>
 
@@ -52,6 +63,7 @@ export default {
       name: "",
       phone: "",
       remark: "",
+      actualReceivables: "",
       files: [],
     };
   },
@@ -66,6 +78,10 @@ export default {
         uni.toast("请输入联系电话");
         return;
       }
+      if (!this.actualReceivables) {
+        uni.toast("请输入收款金额");
+        return;
+      }
       if (!this.remark) {
         uni.toast("请输入备注");
         return;
@@ -77,16 +93,17 @@ export default {
       this.$api["/receipt/addNewReceipt"]({
         name: this.name,
         phone: this.phone,
+        actualReceivables: this.actualReceivables,
         remark: this.remark,
         files: this.files.map((item) => item.url),
       }).then((res) => {
-        uni.showModal({
-          title: "上传成功",
-          content: "收据已上传，点击确定返回",
-          success: (res) => {
-            if (res.confirm) {
-              this.$back();
-            }
+        this.showModal({
+          title: "温馨提示",
+          content: `上传成功`,
+          confirmText: "返回",
+          cancelText: "取消",
+          confirm: () => {
+            this.$back();
           },
         });
       });

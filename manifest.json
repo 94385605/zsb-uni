@@ -2,8 +2,8 @@
     "name" : "专升本考试宝典",
     "appid" : "__UNI__5F8D11F",
     "description" : "专升本考试宝典",
-    "versionName" : "1.1.0",
-    "versionCode" : 110,
+    "versionName" : "1.1.2",
+    "versionCode" : 112,
     "transformPx" : false,
     /* 5+App特有相关 */
     "app-plus" : {
@@ -49,7 +49,14 @@
             },
             /* ios打包配置 */
             "ios" : {
-                "dSYMs" : false
+                "dSYMs" : false,
+                "capabilities" : {
+                    "entitlements" : {
+                        "com.apple.developer.associated-domains" : [
+                            "applinks:static-mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4.next.bspapp.com"
+                        ]
+                    }
+                }
             },
             /* SDK配置 */
             "sdkConfigs" : {
@@ -58,14 +65,14 @@
                 "share" : {
                     "weixin" : {
                         "appid" : "wx8428bcaffc809a36",
-                        "UniversalLinks" : ""
+                        "UniversalLinks" : "https://static-mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4.next.bspapp.com/uni-universallinks/__UNI__5F8D11F/"
                     }
                 },
                 "payment" : {
                     "weixin" : {
                         "__platform__" : [ "ios", "android" ],
                         "appid" : "wx9c46c1d29ad88da5",
-                        "UniversalLinks" : ""
+                        "UniversalLinks" : "https://static-mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4.next.bspapp.com/uni-universallinks/__UNI__5F8D11F/"
                     }
                 }
             },
@@ -132,7 +139,8 @@
             "mode" : "hash",
             "base" : "./"
         }
-    }
+    },
+    "_spaceID" : "mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4"
 }
 /* ios打包配置 *//* SDK配置 */
 

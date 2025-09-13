@@ -444,9 +444,9 @@
 			},
 			{
 				"pagePath": "pages/AICommunity/AICommunity",
-				"iconPath": "static/images/tabbar_ai_normal@2x.png",
-				"selectedIconPath": "static/images/tabbar_ai_active@2x.png",
-				"text": "AI社区"
+				"iconPath": "static/images/tabbar_shequ_normal@2x.png",
+				"selectedIconPath": "static/images/tabbar_shequ_active@2x.png",
+				"text": "社区"
 			},
 			{
 				"pagePath": "pages/mine/mine",

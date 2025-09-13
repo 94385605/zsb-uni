@@ -62,9 +62,10 @@
     </view>
     <view class="loginBtn" @click="handleSubmit()"> 登录 </view>
     <view
-      class="flex justify-end align-center padding-lr-xl text-sm margin-top-xl"
+      class="flex justify-between align-center padding-lr-xl text-sm margin-top-xl"
       style="color: #646464"
     >
+      <text @click="$navTo('resetPassword')">忘记密码</text>
       <view class="">
         没有账号？去<text class="loginTextBlue" @click="$navTo('register')"
           >注册</text
@@ -103,7 +104,7 @@ export default {
     debuglogin() {
       // #ifdef H5
       this.phoneNum = "admin"; // "18674385426";
-      this.password = "123456";
+      this.password = "123456789";
       this.agreeBox = [""];
       setTimeout(() => {
         this.handleSubmit();

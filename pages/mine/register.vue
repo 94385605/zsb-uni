@@ -34,19 +34,35 @@
         >
         </u--input>
       </view>
-      <!-- <view class="flex align-center padding bg-white radius-sm margin-top">
-				<QuiImg class="margin-right-sm" src="icon_code@2x.png" width="38rpx" height="38rpx"></QuiImg>
-				<view class="flex-sub">
-					<u--input v-model="smsCode" maxlength="6" type="number" placeholder="请输入验证码" border="none"
-						clearable>
-					</u--input>
-				</view>
-				<view class="inline-block">
-					<u-button class="loginSmsbtn" :disabled="smsType === 1" @click="handleSms" type="text"
-						:text="smsTxt">
-					</u-button>
-				</view>
-			</view> -->
+      <view class="flex align-center padding bg-white radius-sm margin-top">
+        <QuiImg
+          class="margin-right-sm"
+          src="icon_code@2x.png"
+          width="38rpx"
+          height="38rpx"
+        ></QuiImg>
+        <view class="flex-sub">
+          <u--input
+            v-model="smsCode"
+            maxlength="6"
+            type="number"
+            placeholder="请输入验证码"
+            border="none"
+            clearable
+          >
+          </u--input>
+        </view>
+        <view class="inline-block">
+          <u-button
+            class="loginSmsbtn"
+            :disabled="smsType === 1"
+            @click="handleSms"
+            type="text"
+            :text="smsTxt"
+          >
+          </u-button>
+        </view>
+      </view>
       <view class="flex align-center padding bg-white radius-sm margin-top">
         <QuiImg
           class="margin-right-sm"
@@ -118,20 +134,22 @@ export default {
   mounted() {},
   methods: {
     btnStatus() {
-      const { isAgree, password, userName, smsCode, phoneNum, REG } = this;
-      if (!REG.phoneNum.test(phoneNum)) return "请输入正确的手机号";
+      const { isAgree, userName, password, smsCode, phoneNum, REG } = this;
       if (!userName) return "请输入用户名";
+      if (!REG.phoneNum.test(phoneNum)) return "请输入正确的手机号";
+      if (!smsCode) return "请输入验证码";
       if (!password) return "请输入密码";
-      if (!this.isAgree) return "请勾选协议";
+      if (!isAgree) return "请勾选协议";
       return "";
     },
     handleSubmit() {
-      const { userName, phoneNum, password } = this;
+      const { userName, phoneNum, password, smsCode } = this;
       if (this.btnStatus()) return uni.toast(this.btnStatus());
       this.$api["/user/addUser"]({
+        password,
         userName,
         phoneNum,
-        password,
+        code: smsCode,
         roleCode: "outStudent",
       }).then((res) => {
         uni.showModal({

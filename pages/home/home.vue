@@ -73,7 +73,7 @@
         点击查看更多
       </view>
     </view>
-    <u-modal v-bind="modal" v-on="modal.on"></u-modal>
+    <u-modal ref="modal" v-bind="modal" v-on="modal.on"></u-modal>
   </QuiPage>
 </template>
 
@@ -131,7 +131,7 @@ export default {
           img: "home_record",
           method: "getLink",
           params: {
-            link: "dataView",
+            link: "study-record",
           },
         },
         {
@@ -188,17 +188,29 @@ export default {
     channel = plus.runtime.channel || "h5";
     // #endif
     console.log("version", v);
+    this.$api["/common/getAppConfig"]({
+      channel,
+      v,
+    }).then((res) => {
+      if (res?.imageVersion)
+        uni.setStorageSync("imageVersion", res?.imageVersion || "1");
+      if (res.force) this.handleVersion(res.msg || "发现新版本啦");
+    });
     this.getNewsFn();
   },
   methods: {
     getLink({ link = "registration" }, { label }) {
-      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}`;
+      if (!this.isLogin) return this.goLogin();
+      const { userId } = this.userInfo;
+      const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}?userId=${userId}`;
+      // const data = `https://chuhunet.com/zsbv2-mobile-dev/#/${link}`;
       this.$navTo("h5", {
         src: data,
         title: "我的学习记录",
       });
     },
     onMatching(category = 0) {
+      // if (!this.isLogin) return this.$navTo("login");
       return this.$navTo("ComparisonMajor");
       const { scoreArr } = this;
       console.log(scoreArr);
@@ -252,7 +264,8 @@ export default {
             // 	action: `itms-apps://itunes.apple.com/cn/app/id${appleId}?mt=8`
             // });
           } else {
-            let appurl = "market://details?id=com.yxgaokaozhiyuan.ch";
+            let appurl =
+              "market://details?id=com.xsb.zhuanshengbenkaoshibaodian";
             plus.runtime.openURL(appurl);
           }
         },

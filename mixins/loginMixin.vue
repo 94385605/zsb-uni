@@ -52,10 +52,9 @@ export default {
   },
   methods: {
     btnStatus() {
-      const { isAgree, password, phoneNum, REG } = this;
-      // if (!REG.phoneNum.test(phoneNum)) return "请输入正确的手机号";
+      const { isAgree, password } = this;
       if (!password) return "请输入密码";
-      if (!this.isAgree) return "请勾选协议";
+      if (!isAgree) return "请勾选协议";
       return "";
     },
     handleSubmit(

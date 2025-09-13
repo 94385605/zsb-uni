@@ -258,6 +258,20 @@ export default {
         0
       );
     },
+    goLogin() {
+      const modal = this.$refs.modal;
+      if (!modal) return this.$navTo("login");
+      this.showModal({
+        title: "温馨提示",
+        content: `请先前往登录`,
+        confirmText: "登录",
+        cancelText: "取消",
+        confirm: () => {
+          this.hideModal();
+          this.$navTo("login");
+        },
+      });
+    },
     // 通用点击
     handleItem(e = {}) {
       if (
@@ -267,18 +281,13 @@ export default {
           "myTaskWorks",
           "AiHelper",
           "paper",
+          "myClass",
           "offlineClass",
           "dailyWord",
         ].includes(e?.path) &&
         !this.isLogin
       ) {
-        return uni.showModal({
-          title: "温馨提示",
-          content: "请先前往登录",
-          success: (res) => {
-            res?.confirm && this.$navTo("login");
-          },
-        });
+        return this.goLogin();
       }
       try {
         const { path = "", method = "", event = "", params = {} } = e || {};

@@ -44,6 +44,10 @@ export default {
     onPageItem(item) {
       const url = this.$baseUrl + item.path;
       console.log(url);
+      // if (url.includes("pdf")) {
+      //   this.onPageItemOther(item);
+      //   return;
+      // }
       this.$navTo("h5", {
         title: "考纲详情",
         src: `https://chuhunet.com/zsbv2-mobile-dev/#/file-viewer?fileUrl=${encodeURIComponent(
@@ -52,7 +56,7 @@ export default {
       });
     },
 
-    onPageItem1(item) {
+    onPageItemOther(item) {
       const url = this.$baseUrl + item.path;
       console.log(url);
       if (url)

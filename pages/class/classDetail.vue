@@ -5,10 +5,11 @@
     </template>
     <template #right>
       <view
+        v-if="isLogin"
         :class="isCollect ? 'text-red' : 'text-blue'"
         @click="handleCollect"
       >
-        {{ isCollect ? "已收藏" : "收藏" }}
+        {{ isCollect ? "取消收藏" : "收藏" }}
       </view>
     </template>
     <view

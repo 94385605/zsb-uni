@@ -23,7 +23,7 @@ export function router(
         pagesMap["h5"] +
         "?" +
         query2string({
-          title: query.title || "专升本考试宝典AI助手",
+          title: query.title || "专升本考试宝典助手",
           src:
             H5_HOST +
             pagesMap[page] +

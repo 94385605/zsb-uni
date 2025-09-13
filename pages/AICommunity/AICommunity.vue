@@ -7,7 +7,7 @@
     <!-- AI问答区域 -->
     <view class="ai-qa-section">
       <u-status-bar></u-status-bar>
-      <view class="imgWrap">
+      <view class="imgWrap" v-if="aiChatStatus">
         <view
           v-for="(question, index) in hotQuestions"
           :key="index"
@@ -31,8 +31,8 @@
         </view>
       </view>
     </view>
-    <TaskItems ref="compulsoryWorks"/>
-    <TaskItems ref="optionalWorks" workType="optionalWorks"/>
+    <TaskItems ref="compulsoryWorks" />
+    <TaskItems ref="optionalWorks" workType="optionalWorks" />
   </QuiPage>
 </template>
 
@@ -46,6 +46,7 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
+      aiChatStatus: false,
       hotQuestions: [
         {
           title: "财会专业哪所学校的比较好？",
@@ -60,8 +61,14 @@ export default {
   },
   onShow() {
     this.getHomeWorkList();
+    this.getConfig();
   },
   methods: {
+    getConfig() {
+      this.$api["/common/getAppConfig"]().then((res) => {
+        this.aiChatStatus = res?.aiChatStatus || false;
+      });
+    },
     handleQuestionClick(question) {
       this.$navTo("AiHelper", {
         message: question.title,
@@ -69,7 +76,7 @@ export default {
     },
     handleAskQuestion() {
       this.$navTo("AiHelper");
-    }, 
+    },
   },
 };
 </script>

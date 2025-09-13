@@ -11,6 +11,7 @@ const formatUrl = (url, opts) => {
 };
 
 const getList = [
+  "/common/getAppConfig",
   "/common/getRandomPhoneNumber",
   "/video/videoPermission",
   "/admissions/kgList",
@@ -84,7 +85,7 @@ const postList = [
   "/user/login", // 密码登录
   "/user/login/code", // 验证码登录
   "/user/register", // 注册
-  "/user/passwordUpdate", // 修改密码
+  "/user/resetPassword", // 修改密码
   "/user/delete", // 用户注销
   "/user/login/quick", // 一键登录
   "/user/login/wx", // 微信登录
