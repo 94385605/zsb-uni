@@ -34,7 +34,7 @@
       <QuiImg src="classTop.png" width="750rpx" height="335rpx"></QuiImg>
 
       <view class="class-wrapper">
-        <view class="class-title"> 会员免费视频课程 </view>
+        <view class="class-title"> 视频课程 </view>
         <view class="class-list">
           <classItem
             v-for="(item, index) in pagingSource"

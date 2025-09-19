@@ -79,7 +79,6 @@
 				{{fetchingTxt[txtIndex]}}
 			</view>
 		</view>
-		<!-- 非会员 -->
 		<view v-if="progress>=100&&aiResult.length&&!userInfo.isVip"
 			class="notVip flex flex-direction justify-end align-center">
 			<view class="vipBox"></view>

@@ -50,6 +50,7 @@
             /* ios打包配置 */
             "ios" : {
                 "dSYMs" : false,
+                "urlschemewhitelist" : [ "weixin", "weixinULAPI" ],
                 "capabilities" : {
                     "entitlements" : {
                         "com.apple.developer.associated-domains" : [
@@ -65,14 +66,14 @@
                 "share" : {
                     "weixin" : {
                         "appid" : "wx8428bcaffc809a36",
-                        "UniversalLinks" : "https://static-mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4.next.bspapp.com/uni-universallinks/__UNI__5F8D11F/"
+                        "UniversalLinks" : "https://chuhunet.com/unilink/"
                     }
                 },
                 "payment" : {
                     "weixin" : {
                         "__platform__" : [ "ios", "android" ],
                         "appid" : "wx9c46c1d29ad88da5",
-                        "UniversalLinks" : "https://static-mp-a7fe3f28-4595-4ad9-950a-3b292fb5a8b4.next.bspapp.com/uni-universallinks/__UNI__5F8D11F/"
+                        "UniversalLinks" : "https://chuhunet.com/unilink/"
                     }
                 }
             },

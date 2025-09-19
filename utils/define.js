@@ -1,8 +1,6 @@
 export const GLOBAL_HOST = "https://chuhunet.com";
 
-console.log(
-  `https://chuhunet.com/gk-static/apk/${"Gen_818.apk"}`
-);
+console.log(`https://chuhunet.com/gk-static/apk/${"Gen_818.apk"}`);
 
 const ENV = {
   dev: GLOBAL_HOST + "/xsb",
@@ -71,8 +69,8 @@ export const EXPERT_PRICE = [
     logo: "https://yunhounet.com/gkapi/images/icon-xlsx.png", // logo图
     example: "https://yunhounet.com/gkapi/images/zjbsj.png", // 样例图
     price: 298, // 原价
-    vipPrice: 248, // 会员价 非会员返回0不展示会员价
-    vipLabel: "会员价",
+    vipPrice: 248, // 用户价 非用户返回0不展示用户价
+    vipLabel: "用户价",
   },
   {
     year: "2022",
@@ -81,7 +79,7 @@ export const EXPERT_PRICE = [
     example: "https://yunhounet.com/gkapi/images/yxtdx.png",
     price: 49,
     vipPrice: 19,
-    vipLabel: "会员价",
+    vipLabel: "用户价",
   },
   {
     year: "2022",
@@ -90,7 +88,7 @@ export const EXPERT_PRICE = [
     example: "https://yunhounet.com/gkapi/images/zsjh.png",
     price: 69,
     vipPrice: 39,
-    vipLabel: "会员价",
+    vipLabel: "用户价",
   },
   {
     year: "2022",
@@ -99,7 +97,7 @@ export const EXPERT_PRICE = [
     example: "https://yunhounet.com/gkapi/images/zylqx.png",
     price: 59,
     vipPrice: 29,
-    vipLabel: "会员价",
+    vipLabel: "用户价",
   },
 ];
 export const PROVINCE_MAP = {

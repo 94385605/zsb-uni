@@ -498,7 +498,7 @@ export default {
       if (isShowAgree && !isAgree)
         return this.showModal({
           title: "温馨提示",
-          content: `请阅读并同意《会员服务协议》`,
+          content: `请阅读并同意《用户服务协议》`,
           confirmText: "同意并继续",
           cancelText: "取消",
           confirm: () => {
